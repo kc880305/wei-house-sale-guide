@@ -28,3 +28,56 @@ body{color:var(--text)}
 @media(max-width:760px){.hero .hero-copy{order:-1!important}.hero .hero-visual{order:1!important}.wei-contact-dock{flex-direction:row;align-items:center;gap:5px}.wei-contact-dock a{min-width:50px}.wei-contact-dock a span{min-width:12px;font-size:1.06rem}.wei-contact-dock a b{font-size:.78rem}.wei-contact-dock .wei-fb b{font-size:0}.site-footer,.simple-footer{padding-bottom:90px!important}}
 .hero .primary{background:#086546!important;color:#fff!important}
 @media(max-width:760px){.hero .visual{order:1!important}.hero .hero-copy h1 small{text-align:left;margin-left:0}.hero .hero-copy h1{text-align:left}.hero .hero-copy h1>span{justify-content:flex-start}}
+/* Brand launch, accessible case wall and contact rail */
+.profile-section .profile-proof span,.hero .proof span{color:#2b4557!important;opacity:1!important;-webkit-text-fill-color:#2b4557!important}
+.profile-section .profile-proof strong,.hero .proof strong{color:#172f40!important;opacity:1!important}
+.owner-hero .hero-lead,.owner-hero .hero-lead span{color:#f8f4ec!important;opacity:1!important;visibility:visible!important;-webkit-text-fill-color:#f8f4ec!important}
+.profile-copy .wei-intro,.hero-copy .wei-intro{animation:none;position:relative;width:fit-content;max-width:100%}
+.profile-copy .wei-intro>small,.hero-copy .wei-intro>small{animation:wei-name-intro 1s .06s cubic-bezier(.2,.74,.23,1) both}
+.profile-copy .wei-intro>strong,.hero-copy .wei-intro>span{animation:wei-name-intro 1.22s .25s cubic-bezier(.2,.74,.23,1) both}
+.profile-copy .wei-intro:after,.hero-copy .wei-intro:after{content:"";display:block;width:min(92px,45vw);height:3px;background:#e5bc75;margin-top:12px;transform-origin:left;animation:wei-ink 1.18s .42s ease-out both;border-radius:3px}
+.profile-copy .profile-story,.wei-intro-date{animation:wei-name-intro 1.15s .45s cubic-bezier(.2,.74,.23,1) both}
+@keyframes wei-name-intro{0%{opacity:.12;transform:translate(20px,16px);clip-path:inset(0 100% 0 0)}64%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:1;transform:translate(0,0);clip-path:inset(0 0 0 0)}}
+@keyframes wei-ink{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.wei-icon-dock{align-items:center;right:max(13px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));gap:8px}
+.wei-icon-dock a{width:44px;min-width:44px;height:44px;min-height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;box-shadow:0 2px 11px #0b1d352c;position:relative}
+.wei-icon-dock a svg{width:23px;height:23px;display:block}
+.wei-icon-dock .wei-ig{background:radial-gradient(circle at 24% 100%,#ffd376 8%,#f77737 29%,#d62976 60%,#833ab4 83%,#4f5bd5)}
+.wei-icon-dock .wei-fb{background:#0866ff}
+.wei-icon-dock .wei-ln{background:#06c755;margin-bottom:18px}
+.wei-icon-dock .wei-ln b{position:absolute;top:46px;left:50%;transform:translateX(-50%);display:block;color:#172f40;background:#fffefa;font:800 11px/1.25 system-ui,sans-serif;border-radius:5px;padding:2px 3px;white-space:nowrap}
+.wei-filmrail{overflow:hidden;max-width:1180px;margin:auto;outline-offset:5px;}
+.wei-filmtrack{width:max-content;display:flex;animation:wei-film-left 49s linear infinite;will-change:transform}
+.wei-filmgroup{display:flex;gap:15px;padding-right:15px}
+.wei-film-card{width:clamp(190px,29vw,280px);flex:none;margin:0;background:#fffefa;border:1px solid #d2dbd7;border-radius:12px;overflow:hidden}
+.wei-film-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 43%}
+.wei-film-card figcaption{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#172f40}
+.wei-film-card figcaption span{font-size:.88rem;color:#82551f;font-weight:800;white-space:nowrap}
+.wei-film-card figcaption strong{font-size:1.05rem}
+.wei-filmrail:hover .wei-filmtrack,.wei-filmrail:focus .wei-filmtrack{animation-play-state:paused}
+@keyframes wei-film-left{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.wei-compare{width:min(840px,100%);margin:0 auto 25px}
+.wei-compare-stage{position:relative;aspect-ratio:1.6;isolation:isolate;overflow:hidden;background:#304653;border-radius:12px;--split:50%}
+.wei-compare-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.wei-compare-after{clip-path:inset(0 0 0 var(--split))}
+.wei-compare-tag{position:absolute;top:10px;left:10px;background:#142d40e8;border-radius:6px;padding:4px 9px;color:white;font-size:.88rem;font-weight:750}
+.wei-compare-tag.is-right{left:auto;right:10px}
+.wei-compare-line{position:absolute;left:var(--split);width:3px;top:0;bottom:0;background:#fff;box-shadow:0 0 2px #152837}
+.wei-compare-line span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fffefa;color:#172f40;border-radius:99px;display:grid;place-content:center;width:44px;height:44px;font-weight:900;font-size:1.2rem;white-space:nowrap}
+.wei-compare-stage input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.wei-compare-stage:focus-within{outline:3px solid #ad8248;outline-offset:4px}
+.wei-compare p{color:#465b67;text-align:center;font-size:.93rem;margin:.7rem 0 0}
+.wei-compare-fallback{display:none!important}
+@media(max-width:760px){.wei-icon-dock{flex-direction:row;align-items:flex-start;right:max(9px,env(safe-area-inset-right));bottom:max(9px,env(safe-area-inset-bottom));gap:6px}.wei-icon-dock a{width:42px;min-width:42px;height:42px;min-height:42px}.wei-icon-dock a svg{width:21px;height:21px}.wei-icon-dock .wei-ln b{top:43px}.wei-compare-stage{aspect-ratio:1.35}}
+@media(prefers-reduced-motion:reduce){.profile-copy .wei-intro>small,.hero-copy .wei-intro>small,.profile-copy .wei-intro>strong,.hero-copy .wei-intro>span,.profile-copy .wei-intro:after,.hero-copy .wei-intro:after,.profile-copy .profile-story,.wei-intro-date,.wei-filmtrack{animation:none!important}.wei-filmrail{overflow-x:auto}.wei-filmgroup[aria-hidden=true]{display:none}}
+.profile-copy .profile-story b,.profile-copy .profile-story strong.inverse-win{color:#ff8f83!important;-webkit-text-fill-color:#ff8f83!important}
+/* One palette across the portrait, its cards and the hero chrome. */
+.profile-section .profile-photo,.hero .portrait{
+ background:radial-gradient(ellipse at 46% 52%,#62727d 0%,#3f5362 47%,#263e50 88%)!important;
+ border:1px solid #b29977!important;box-shadow:0 23px 60px #08182463!important;
+}
+.profile-section .profile-photo:before{border-color:#bca27d!important;opacity:.72}
+.profile-section .profile-photo:after{background:#cbbb9c!important}
+.profile-section .profile-proof,.hero .proof{background:#fbf8ee!important;border-color:#c8b18f!important;box-shadow:0 12px 25px #101f3442!important}
+.profile-section .profile-proof span,.hero .proof span{color:#2b4557!important}
+.profile-section .profile-visual,.hero .visual{background:none!important}

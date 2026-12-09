@@ -24,3 +24,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  if('IntersectionObserver' in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;tick()}).observe(c);
  state();
 });
+document.addEventListener('DOMContentLoaded',()=>{
+ for(const box of document.querySelectorAll('[data-wei-compare]')){
+  const slider=box.querySelector('input'),stage=box.querySelector('.wei-compare-stage');
+  const move=()=>{stage.style.setProperty('--split',slider.value+'%');slider.setAttribute('aria-valuetext','原始拍攝 '+slider.value+'%；重新拍攝 '+(100-Number(slider.value))+'%')};
+  slider.addEventListener('input',move);move();
+ }
+});

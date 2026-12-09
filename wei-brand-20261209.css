@@ -296,3 +296,65 @@ body{background:var(--wei-canvas)}
 .wei-nine-day.wei-pulse-once::after{content:"";position:absolute;inset:1px;border:2px solid #cc3340;border-radius:inherit;pointer-events:none;opacity:0;animation:wei-nine-day 920ms ease-out 1}
 @keyframes wei-nine-day{0%,100%{opacity:0}34%{opacity:1}70%{opacity:.30}}
 @media(prefers-reduced-motion:reduce){.wei-nine-day.wei-pulse-once::after{animation:none}}
+
+/* Public v7: preserve the original hierarchy and limit motion to a single cue. */
+.wei-owner-page #records .wei-earned-num,.wei-owner-page #packaging .wei-earned-num,
+.profile-section .profile-proof-one .wei-earned-num{color:#bd1723!important;-webkit-text-fill-color:#bd1723!important;display:inline;font-size:1em}
+.profile-section .profile-proof-one .wei-home-fast{color:#172f40!important;-webkit-text-fill-color:#172f40!important;white-space:nowrap;font-size:clamp(.9rem,4vw,1.25rem)}
+.profile-copy .profile-result .wei-home-accomplishment{display:inline-block;white-space:nowrap;font-size:clamp(.83rem,3.75vw,1em)}
+.wei-owner-page #records .record-card .wei-record-caption strong,
+.wei-owner-page #packaging .wei-paired-photos figcaption strong{color:#243e50!important;-webkit-text-fill-color:#243e50!important}
+.wei-owner-page #records .record-row.wei-record-grid{max-width:1120px;margin-inline:auto;gap:17px}
+.wei-owner-page #records .record-card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+#wei-record-hint{display:none;color:#e6eff6!important}
+.wei-owner-page #contact{max-width:none;width:100%;margin:0;padding:clamp(38px,6.5vw,82px) max(28px,calc((100vw - 1110px)/2));border-radius:0;grid-template-columns:minmax(0,1fr) minmax(300px,430px);background:linear-gradient(155deg,#253f55,#182f44)!important;gap:clamp(28px,6vw,64px);box-shadow:none}
+.wei-owner-page #contact .contact-card{background:#294459!important;border:1px solid #7492a7;color:#eef5fa!important;box-shadow:none}
+.wei-owner-page #contact .contact-card :is(p,h3,b,span,small){color:#eff6fb!important}
+.wei-owner-page #contact .contact-card .phone-button{background:#386078!important;color:#fff}
+.wei-owner-page .site-footer{background:#192f44!important;border-color:#668299;color:#edf5fb!important}
+.wei-owner-page .site-footer a{color:#edf5fb!important}
+.wei-v7-proof{animation:wei-v7-proof .95s ease-out 1}
+@keyframes wei-v7-proof{0%,100%{outline:3px solid transparent;outline-offset:1px}38%{outline:3px solid #ed5159;outline-offset:3px}}
+.wei-v7-reveal{animation:wei-v7-reveal .55s cubic-bezier(.22,.61,.34,1) 1}
+@keyframes wei-v7-reveal{from{transform:translateX(-16px);opacity:.77}to{transform:translateX(0);opacity:1}}
+.wei-icon-dock{gap:12px}
+.wei-icon-dock a{width:51px;min-width:51px;height:51px;min-height:51px}
+.wei-icon-dock a svg{width:25px;height:25px}
+@media(max-width:900px){.wei-owner-page #contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ .wei-icon-dock{gap:11px}
+ .wei-icon-dock a{width:50px;min-width:50px;height:50px;min-height:50px}
+ .wei-icon-dock a svg{height:24px;width:24px}
+ main section.pad:not(.wei-cases){padding-right:max(58px,env(safe-area-inset-right))!important}
+ .wei-owner-page .private-hero{padding-right:max(58px,env(safe-area-inset-right))!important}
+ .wei-owner-page #contact{width:100%;margin:0;padding-left:19px;padding-right:max(58px,env(safe-area-inset-right))!important}
+ .wei-owner-page #contact .contact-card{max-width:435px;justify-self:center;width:100%}
+ body.wei-owner-page .site-header nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:0;padding:0;border-top:1px solid #ffffff1e}
+ body.wei-owner-page .site-header nav a{padding:0 3px;justify-content:center;font-size:clamp(.82rem,3.45vw,.94rem);min-height:44px}
+ body.wei-owner-page .site-header nav a:after{left:8px;right:8px}
+ body.wei-owner-page #top,body.wei-owner-page main section[id]{scroll-margin-top:138px}
+ .wei-owner-page #records .record-row.wei-record-grid{display:flex;gap:12px;margin:0;padding:4px 0 12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#91a7bb #2b465b}
+ .wei-owner-page #records .record-row .record-card{flex:0 0 84%;scroll-snap-align:start;padding:12px 12px 17px;min-width:0}
+ .wei-owner-page #records .record-row .record-card h3{font-size:clamp(1.05rem,4.75vw,1.31rem)}
+ .wei-owner-page #records .record-row .record-card p{font-size:.98rem}
+ #wei-record-hint{display:block;margin-top:3px}
+}
+@media(prefers-reduced-motion:reduce){.wei-v7-proof,.wei-v7-reveal{animation:none!important}}
+.profile-copy .wei-intro>small,.profile-copy .wei-intro>strong{white-space:nowrap;flex:none}
+@media(max-width:365px){
+ .profile-copy .wei-intro{gap:8px}
+ .profile-copy .wei-intro:after{width:33px;flex:none}
+}
+
+/* Consistent brand/home affordance and mobile navigation on all public pages. */
+.site-header .wei-home-brand{display:inline-flex;align-items:baseline;gap:9px;min-height:44px;padding:6px 0;white-space:nowrap;text-decoration:none}
+.site-header .wei-home-brand span{font-size:clamp(.85rem,3.85vw,1.1rem);letter-spacing:.035em}
+.site-header .wei-home-brand b{font-size:clamp(1.22rem,5vw,1.5rem)}
+.site-header .menu-button:focus-visible{outline:2px solid #ecd099;outline-offset:3px}
+@media(max-width:760px){
+ .site-header,body.wei-owner-page .site-header{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px;padding:0 13px;z-index:41;position:fixed;top:0}
+ body.wei-owner-page{padding-top:64px}
+ .site-header nav,body.wei-owner-page .site-header nav{display:none!important}
+ .site-header .menu-button,body.wei-owner-page .site-header .menu-button{display:flex!important;flex:0 0 46px;min-width:46px;min-height:46px;margin-left:auto}
+ body.wei-owner-page #top,body.wei-owner-page main section[id]{scroll-margin-top:76px}
+}

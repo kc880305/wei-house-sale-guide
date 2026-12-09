@@ -149,7 +149,7 @@
  root.className='vd-preview';root.id='community-preview';root.setAttribute('role','region'); root.setAttribute('aria-labelledby','vd-title');
  root.innerHTML=`
   <span class="vd-tag">情境示範｜非實登</span>
-  <h2 id="vd-title">查社區、看近期成交</h2>
+  <h2 id="vd-title">查社區、看近一年成交</h2>
   <p>用虛構地址走一次流程。不是估價服務，不會查詢、儲存或傳送您輸入的內容。</p>
   <div class="vd-actions"><button data-do="admin" type="button" aria-expanded="false" aria-controls="vd-admin">開啟後台示範</button></div>
   <div class="vd-step">
@@ -162,14 +162,14 @@
   <div class="vd-step" data-page="match" hidden><h3 tabindex="-1">2. 確認社區</h3><p data-slot="instruction"></p><div class="vd-candidates" data-slot="candidates"></div></div>
   <div class="vd-step" data-page="outcome" hidden>
    <span class="vd-tag">以下數字皆為虛構｜非實價登錄</span>
-   <h3 tabindex="-1">3. <span data-slot="result-name"></span>｜成交比較</h3>
-   <ul class="vd-metrics" data-slot="metrics"></ul><ul class="vd-results" data-slot="rows"></ul>
-   <p class="vd-muted">數字以模擬成交總價呈現，不代表個別房屋價值。來源：內建虛構樣本，未連接內政部實價登錄。</p>
-   <div class="vd-actions"><button class="vd-main" data-do="callback" type="button">體驗預約回電</button><button data-do="reset" type="button">重新試查</button></div>
+   <h3 tabindex="-1"><span data-slot="result-name"></span>｜社區近一年成交行情</h3>
+   <p class="vd-muted">示範期間：2025/12–2026/11</p><ul class="vd-metrics" data-slot="metrics"></ul><ul class="vd-results" data-slot="rows"></ul>
+   <p class="vd-muted">這是同社區近一年的成交參考，不是您這一戶的估價。來源：內建虛構樣本，未連接內政部實價登錄。</p>
+   <div class="vd-actions"><button class="vd-main" data-do="callback" type="button">請俊緯幫我看看我家值多少</button><button data-do="reset" type="button">重新試查</button></div>
   </div>
   <div class="vd-step" data-page="callback" hidden>
-   <h3 tabindex="-1">4. 模擬預約回電</h3><p>測試模式不需要提供姓名或電話，也不會通知任何人。</p>
-   <div class="vd-actions"><button class="vd-main" data-do="simulate" type="button">完成模擬預約</button><button data-do="reset" type="button">重新試查</button></div>
+   <h3 tabindex="-1">試用估價諮詢</h3><p>測試模式不需要提供姓名或電話，也不會通知任何人。</p>
+   <div class="vd-actions"><button class="vd-main" data-do="simulate" type="button">完成估價諮詢示範</button><button data-do="reset" type="button">重新試查</button></div>
    <p class="vd-prompt" data-slot="simulation" role="status"></p>
   </div>
   <div class="vd-step" data-page="admin" id="vd-admin" hidden>
@@ -195,9 +195,10 @@
   clearPages();const q=normalize(input.value);
   if(!q){slot('status').textContent='先試試「示範巷 8 號」，或一鍵帶入。';return;}
   const exact=dataset.filter(x=>[x.address,normalize(x.name)].includes(q));
+  if(exact.length===1){render(exact[0].id);return;}
   const matches=exact.length?exact:dataset.filter(x=>q.length>=3&&(x.address.startsWith(q)||normalize(x.name).startsWith(q)));
   if(!matches.length){input.value=''; slot('status').textContent='查不到此示範地址。這個版本只能查內建樣本，請用示範地址再試。';input.focus();return;}
-  slot('instruction').textContent=matches.length>1?'找到數個示範社區，請選正確棟別。':'找到 1 個示範社區，請確認後再看比較。';
+  slot('instruction').textContent=matches.length>1?'找到數個示範社區，請選正確棟別。':'找到 1 個可能的示範社區，請確認後再看成交行情。';
   const list=slot('candidates');list.replaceChildren();
   for(const m of matches){const e=put('button',m.name+'｜'+m.address,list);e.type='button';e.dataset.match=m.id;}
   focusPage('match');
@@ -246,7 +247,7 @@
    case 'sample':input.value='示範巷 8 號';find();break;
    case 'ambiguous':input.value='示範青庭';find();break;
    case 'callback':focusPage('callback');break;
-   case 'simulate':slot('simulation').textContent='模擬完成。沒有留下資料、送出表單或安排回電。';break;
+   case 'simulate':slot('simulation').textContent='模擬完成。沒有留下資料、送出表單或通知俊緯。';break;
    case 'reset':clearPages();input.value='';input.focus();break;
   }
  });

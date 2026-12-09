@@ -358,3 +358,48 @@ body{background:var(--wei-canvas)}
  .site-header .menu-button,body.wei-owner-page .site-header .menu-button{display:flex!important;flex:0 0 46px;min-width:46px;min-height:46px;margin-left:auto}
  body.wei-owner-page #top,body.wei-owner-page main section[id]{scroll-margin-top:76px}
 }
+
+/* V8: paint a true 24px SVG menu in iOS and flex layouts. */
+.site-header .menu-button svg{display:block;width:24px;height:24px;flex:none}
+.site-header .menu-button .wei-menu-cross,.site-header .menu-button[aria-expanded="true"] .wei-menu-bars{display:none}
+.site-header .menu-button[aria-expanded="true"] .wei-menu-cross{display:inline}
+.site-header .menu-button{align-items:center;justify-content:center}
+.profile-proof-one.wei-v7-proof,.wei-owner-page .proof-one.wei-v7-proof{animation:wei-v8-breathe 2.6s ease-in-out 2}
+@keyframes wei-v8-breathe{0%,100%{outline:2px solid #c62e3c22;outline-offset:1px}50%{outline:2px solid #c62e3c69;outline-offset:4px}}
+.wei-paired-photos figcaption .wei-caption-number{display:inline;margin:0;color:#bd1723;font-size:inherit;line-height:inherit;font-weight:900}
+.wei-owner-page #contact p.contact-detail .wei-phrase{display:inline!important;white-space:nowrap}
+.wei-icon-dock a{width:56px;min-width:56px;height:56px;min-height:56px}
+.wei-icon-dock a svg{width:27px;height:27px}
+@media(max-width:760px){
+ .wei-icon-dock{right:max(6px,env(safe-area-inset-right));gap:12px}
+ .wei-icon-dock a{width:55px;min-width:55px;height:55px;min-height:55px}
+ .wei-owner-page #contact p.contact-detail .wei-phrase{display:inline-block!important}
+ .wei-owner-page .wei-situation-line{display:inline;font-size:inherit}
+}
+@media(max-width:365px){
+ .wei-icon-dock{right:max(4px,env(safe-area-inset-right));gap:10px}
+ .wei-icon-dock a{width:54px;min-width:54px;height:54px;min-height:54px}
+ .wei-owner-page #contact p.contact-detail .wei-phrase{display:inline!important}
+}
+@media(prefers-reduced-motion:reduce){.profile-proof-one.wei-v7-proof,.wei-owner-page .proof-one.wei-v7-proof{animation:none!important}}
+@media(min-width:366px) and (max-width:760px){
+ .wei-owner-page #situations .situation-row>article:first-child{min-width:265px;padding-inline:15px}
+ .wei-owner-page #situations .situation-row>article:first-child .wei-situation-line{white-space:nowrap}
+}
+.site-header .menu-button svg{color:#fff!important}
+
+/* V8.1: place bare glyphs inside semantic phrase boundaries. */
+.wei-bio-mobile-break{display:none}
+.buyer-page .wei-buyer-phrase{display:inline-block!important;white-space:nowrap}
+.buyer-page .step-one .primary-button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.buyer-page .wei-buyer-cta-copy{min-width:0;text-align:center}
+.buyer-page .wei-buyer-cta-arrow{flex:none;align-self:center}
+@media(max-width:760px){
+ .wei-bio-mobile-break{display:initial}
+ .wei-owner-page #situations .situation-row,.wei-owner-page #method .method-row,.wei-owner-page #feedback .feedback-board{margin-inline:0 8px;width:calc(100% - 8px);padding-inline:0 4px}
+}
+@media(max-width:365px){
+ .buyer-page .buyer-intro h1{font-size:clamp(26px,10.15vw,35px)}
+ .buyer-page .buyer-journey .section-heading h2{font-size:clamp(21px,7.1vw,26px)}
+ .buyer-page .step-one .primary-button{padding-inline:10px}
+}

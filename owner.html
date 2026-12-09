@@ -109,5 +109,151 @@
   observer.observe(card);
 })();
 </script>
+<script>
+(() => {
+ if (new URLSearchParams(location.search).get('try') !== 'valuation') return;
+ const scoped=document.createElement('style');
+ scoped.textContent=`
+ #community-preview{box-sizing:border-box;scroll-margin-top:116px;max-width:870px;margin:24px auto 34px;width:calc(100% - 34px);border-radius:22px;background:#253e53;border:1px solid #7e9bad;color:#f4f8fb;padding:clamp(15px,4vw,35px);box-shadow:0 12px 33px #142c403b}
+ #community-preview *{box-sizing:border-box}
+ #community-preview [hidden]{display:none!important}
+ #community-preview h2,#community-preview h3,#community-preview p{margin:0 0 9px}
+ #community-preview h2{font-size:clamp(1.65rem,5vw,2.4rem);line-height:1.23}
+ #community-preview h3{font-size:1.14rem}
+ #community-preview .vd-tag{display:inline-block;background:#f3d597;color:#223a4d;font:800 .83rem system-ui;padding:5px 9px;border-radius:6px;margin-bottom:8px}
+ #community-preview .vd-step{margin-top:14px;padding:clamp(13px,3vw,21px);border-radius:13px;background:#e5edf2;color:#20384b}
+ #community-preview .vd-step p,#community-preview label{font-size:.96rem;line-height:1.6}
+ #community-preview label{display:block;font-weight:800}
+ #community-preview input{width:100%;min-height:47px;border:1px solid #7292a7;background:#f8fbfe;color:#132c42;border-radius:8px;padding:9px 10px;font:inherit;font-size:16px}
+ #community-preview button{border:1px solid #4d728b;border-radius:9px;min-height:44px;padding:8px 12px;background:#f5f9fc;color:#172f40;font:800 .93rem/1.2 system-ui;cursor:pointer;text-align:center}
+ #community-preview button.vd-main{background:#07664a;color:#fff;border-color:#07664a}
+ #community-preview .vd-actions,#community-preview .vd-candidates{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+ #community-preview .vd-candidates{display:grid}
+ #community-preview button:focus-visible,#community-preview input:focus-visible{outline:3px solid #2b657f;outline-offset:2px}
+ #community-preview .vd-metrics{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+ #community-preview .vd-metrics li{background:#c7dbe7;padding:8px;border-radius:8px;font-size:.81rem}
+ #community-preview .vd-metrics b{display:block;font-size:clamp(.92rem,3.8vw,1.27rem);white-space:nowrap}
+ #community-preview .vd-results{list-style:none;margin:10px 0;padding:0}
+ #community-preview .vd-results li{padding:7px 0;border-top:1px solid #a6bdc9;font-size:.88rem;line-height:1.5}
+ #community-preview .vd-muted{color:#36566b;font-size:.87rem!important}
+ #community-preview select{min-height:44px;width:100%;border-radius:8px;padding:7px;font:inherit;background:#f5f9fc;color:#20384b;border:1px solid #7292a7}
+ #community-preview .vd-admin-list{display:grid;gap:7px;margin:9px 0;grid-template-columns:repeat(auto-fit,minmax(195px,1fr))}
+ #community-preview .vd-admin-card{background:#d0e0e9;border:1px solid #abc0cf;border-radius:10px;padding:10px}
+ #community-preview .vd-admin-card p{overflow-wrap:anywhere}
+ #community-preview .vd-prompt{color:#863123;font-weight:800;margin:10px 0 0}
+ @media(max-width:760px){#community-preview{width:calc(100% - 64px);margin:16px 52px 28px 12px} #community-preview .vd-actions button{flex:1 1 auto}}
+ @media(max-width:355px){#community-preview .vd-metrics{grid-template-columns:1fr} #community-preview .vd-metrics b{display:inline;margin-left:7px}}
+ `;
+ document.head.append(scoped);
+ const root=document.createElement('div');
+ root.className='vd-preview';root.id='community-preview';root.setAttribute('role','region'); root.setAttribute('aria-labelledby','vd-title');
+ root.innerHTML=`
+  <span class="vd-tag">情境示範｜非實登</span>
+  <h2 id="vd-title">查社區、看近期成交</h2>
+  <p>用虛構地址走一次流程。不是估價服務，不會查詢、儲存或傳送您輸入的內容。</p>
+  <div class="vd-actions"><button data-do="admin" type="button" aria-expanded="false" aria-controls="vd-admin">開啟後台示範</button></div>
+  <div class="vd-step">
+   <h3>1. 輸入示範路名門牌或社區</h3>
+   <label for="vd-input">示範地址／社區</label><input id="vd-input" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="70" placeholder="例：示範巷 8 號" aria-describedby="vd-help">
+   <p id="vd-help" class="vd-muted">請勿輸入真實地址、姓名或電話。</p>
+   <div class="vd-actions"><button class="vd-main" data-do="find" type="button">查找社區</button><button data-do="sample" type="button">帶入示範地址</button><button data-do="ambiguous" type="button">試多個結果</button></div>
+   <p class="vd-prompt" data-slot="status" role="status" aria-live="polite"></p>
+  </div>
+  <div class="vd-step" data-page="match" hidden><h3 tabindex="-1">2. 確認社區</h3><p data-slot="instruction"></p><div class="vd-candidates" data-slot="candidates"></div></div>
+  <div class="vd-step" data-page="outcome" hidden>
+   <span class="vd-tag">以下數字皆為虛構｜非實價登錄</span>
+   <h3 tabindex="-1">3. <span data-slot="result-name"></span>｜成交比較</h3>
+   <ul class="vd-metrics" data-slot="metrics"></ul><ul class="vd-results" data-slot="rows"></ul>
+   <p class="vd-muted">數字以模擬成交總價呈現，不代表個別房屋價值。來源：內建虛構樣本，未連接內政部實價登錄。</p>
+   <div class="vd-actions"><button class="vd-main" data-do="callback" type="button">體驗預約回電</button><button data-do="reset" type="button">重新試查</button></div>
+  </div>
+  <div class="vd-step" data-page="callback" hidden>
+   <h3 tabindex="-1">4. 模擬預約回電</h3><p>測試模式不需要提供姓名或電話，也不會通知任何人。</p>
+   <div class="vd-actions"><button class="vd-main" data-do="simulate" type="button">完成模擬預約</button><button data-do="reset" type="button">重新試查</button></div>
+   <p class="vd-prompt" data-slot="simulation" role="status"></p>
+  </div>
+  <div class="vd-step" data-page="admin" id="vd-admin" hidden>
+   <span class="vd-tag">示範／非正式後台</span><h3 tabindex="-1">屋主詢問管理</h3>
+   <p>下方是虛構的固定樣本。狀態操作只存在這一頁，重新整理就會還原；也不會收到模擬預約。</p>
+   <p class="vd-muted">正式版規劃：只有授權人員登入後可以看；權限由伺服器確認，地址與電話預設遮蔽，只有處理案件的人能查看完整資料，並留下查閱紀錄。本頁沒有登入或保護機制，請勿放入真實資料。</p>
+   <div class="vd-admin-list" data-slot="admin-list"></div>
+   <p class="vd-prompt" data-slot="admin-status" role="status"></p>
+   <div class="vd-actions"><button data-do="admin-close" type="button">關閉後台示範</button></div>
+  </div>`;
+ document.querySelector('main')?.prepend(root);
+ const $=s=>root.querySelector(s), slot=s=>$('[data-slot="'+s+'"]'), page=s=>$('[data-page="'+s+'"]');
+ const input=$('#vd-input'), normalize=s=>s.normalize('NFKC').replace(/\s+/g,'').trim().replace(/^高雄市/,'').replace(/^示範區/,'');
+ const dataset=[
+  {id:'a',address:'示範巷8號',name:'示範青庭 A 棟',data:[['2026/10','5 樓・2 房',938],['2026/08','8 樓・2 房',965],['2026/06','6 樓・2 房',990]]},
+  {id:'b',address:'示範巷18號',name:'示範青庭 B 棟',data:[['2026/10','7 樓・2 房',1002],['2026/09','9 樓・2 房',1020],['2026/07','11 樓・2 房',1065]]},
+  {id:'c',address:'示範巷28號',name:'示範沐光社區',data:[]}
+ ];
+ const put=(tag,txt,parent)=>{const e=document.createElement(tag);e.textContent=txt;parent.append(e);return e;};
+ const focusPage=s=>{page(s).hidden=false;page(s).querySelector('h3').focus();};
+ const clearPages=()=>{for(const key of ['match','outcome','callback'])page(key).hidden=true;slot('simulation').textContent='';slot('status').textContent='';};
+ const find=()=>{
+  clearPages();const q=normalize(input.value);
+  if(!q){slot('status').textContent='先試試「示範巷 8 號」，或一鍵帶入。';return;}
+  const exact=dataset.filter(x=>[x.address,normalize(x.name)].includes(q));
+  const matches=exact.length?exact:dataset.filter(x=>q.length>=3&&(x.address.startsWith(q)||normalize(x.name).startsWith(q)));
+  if(!matches.length){input.value=''; slot('status').textContent='查不到此示範地址。這個版本只能查內建樣本，請用示範地址再試。';input.focus();return;}
+  slot('instruction').textContent=matches.length>1?'找到數個示範社區，請選正確棟別。':'找到 1 個示範社區，請確認後再看比較。';
+  const list=slot('candidates');list.replaceChildren();
+  for(const m of matches){const e=put('button',m.name+'｜'+m.address,list);e.type='button';e.dataset.match=m.id;}
+  focusPage('match');
+ };
+ const render=id=>{
+  const m=dataset.find(x=>x.id===id);if(!m)return;
+  page('callback').hidden=true;slot('simulation').textContent='';
+  slot('result-name').textContent=m.name;
+  const metrics=slot('metrics'),rows=slot('rows');metrics.replaceChildren();rows.replaceChildren();
+  const nums=m.data.map(x=>x[2]).sort((a,b)=>a-b);
+  const dot=n=>n.toLocaleString('zh-TW');
+  for(const [k,v] of [['成交中位數',nums.length?dot((nums[(nums.length-1)>>1]+nums[nums.length>>1])/2)+' 萬':'未提供'],['成交範圍',nums.length?dot(nums[0])+'–'+dot(nums.at(-1))+' 萬':'未提供'],['樣本筆數',nums.length+' 筆']])put('b',v,put('li',k+' ',metrics));
+  for(const [date,property,price] of m.data) put('li',date+'｜'+property+'｜'+dot(price)+' 萬（示範）',rows);
+  if(!nums.length)put('li','示範社區目前沒有可比樣本，不推估價格。',rows);
+  focusPage('outcome');
+ };
+ const leads=[
+  {id:'01',label:'示範青庭 A 棟',address:'示範巷 8 號',masked:'示範巷 • 號',phone:'09XX-000-001（無效示範號碼）',status:'新詢問'},
+  {id:'02',label:'示範青庭 B 棟',address:'示範巷 18 號',masked:'示範巷 •• 號',phone:'09XX-000-002（無效示範號碼）',status:'已回電'},
+  {id:'03',label:'示範沐光社區',address:'示範巷 28 號',masked:'示範巷 •• 號',phone:'09XX-000-003（無效示範號碼）',status:'已結案'}
+ ];
+ const adminButton=$('[data-do="admin"]');
+ const adminList=slot('admin-list');
+ for(const entry of leads){
+   const card=put('article','',adminList); card.className='vd-admin-card';card.dataset.lead=entry.id;
+   put('h4',entry.label,card);put('p','地址：'+entry.masked,card).dataset.role='address';
+   put('p','電話：09••-•••-•••',card).dataset.role='phone';
+   const label=put('label','處理狀態',card);label.htmlFor='vd-status-'+entry.id;
+   const select=put('select','',card);select.id=label.htmlFor;
+   for(const status of ['新詢問','已回電','已結案']){const op=put('option',status,select);op.value=status;}
+   select.value=entry.status;select.addEventListener('change',()=>{slot('admin-status').textContent='已在本頁將「'+entry.label+'」設為'+select.value+'。重新整理不會保留。';});
+   const reveal=put('button','查看示範聯絡資料',card);reveal.type='button';reveal.setAttribute('aria-expanded','false');
+   reveal.addEventListener('click',()=>{
+     const show=reveal.getAttribute('aria-expanded')!=='true';reveal.setAttribute('aria-expanded',String(show));
+     card.querySelector('[data-role="address"]').textContent='地址：'+(show?entry.address:entry.masked);
+     card.querySelector('[data-role="phone"]').textContent='電話：'+(show?entry.phone:'09••-•••-•••');
+     reveal.textContent=show?'遮蔽示範聯絡資料':'查看示範聯絡資料';
+   });
+ }
+ const toggleAdmin=show=>{page('admin').hidden=!show;adminButton.setAttribute('aria-expanded',String(show));if(show)page('admin').querySelector('h3').focus();else adminButton.focus();};
+ root.addEventListener('click',e=>{const button=e.target.closest('button');if(!button)return;if(button.dataset.match){render(button.dataset.match);return;}
+  switch(button.dataset.do){
+   case 'admin':toggleAdmin(page('admin').hidden);break;
+   case 'admin-close':toggleAdmin(false);break;
+   case 'find':find();break;
+   case 'sample':input.value='示範巷 8 號';find();break;
+   case 'ambiguous':input.value='示範青庭';find();break;
+   case 'callback':focusPage('callback');break;
+   case 'simulate':slot('simulation').textContent='模擬完成。沒有留下資料、送出表單或安排回電。';break;
+   case 'reset':clearPages();input.value='';input.focus();break;
+  }
+ });
+ input.addEventListener('keydown', e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();find();}});
+ input.addEventListener('input',clearPages);
+ if(location.hash==='#community-preview'){requestAnimationFrame(()=>root.scrollIntoView({block:'start',behavior:'instant'}));}
+})();
+</script>
 </body>
 </html>

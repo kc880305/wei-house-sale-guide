@@ -209,3 +209,90 @@ body{background:var(--wei-canvas)}
 @media(prefers-reduced-motion:reduce){.wei-launching .profile-proof{visibility:visible!important}}
 .profile-copy .profile-story .wei-bio-phrase{display:inline-block}
 .wei-owner-page #records,.wei-owner-page #method,.buyer-page #steps{background:var(--wei-canvas)!important}
+
+/* v6: harmonized public pages, mobile navigation, native carousel pause. */
+:root{--v6-mid:#3d596e;--v6-deep:#2f4b61;--v6-panel:#d4dfe7;--v6-surface:#e1e9ef;--v6-ink:#172f40}
+.wei-phrase{display:inline-block!important;white-space:nowrap}
+.wei-cases{background:linear-gradient(180deg,#253f53,#304e65)!important}
+.wei-owner-page #situations,.wei-owner-page #method,.buyer-page #steps{background:var(--v6-mid)!important}
+.wei-owner-page #records,.wei-owner-page #packaging,.wei-owner-page #feedback{background:var(--v6-deep)!important}
+.wei-owner-page :is(#situations,#records,#packaging,#method,#feedback) .section-heading>*,
+.buyer-page #steps .section-heading>*,
+.wei-owner-page :is(#records,#method) :is(.section-action,.swipe-hint),.wei-owner-page #feedback .swipe-hint{color:#f2f6f9!important}
+.wei-owner-page .section-action p,.wei-owner-page .section-action p span{color:#f2f6f9!important}
+.wei-owner-page :is(.situation-row,.method-row,.feedback-board) article,.wei-owner-page .wei-record-grid .record-card,.buyer-page .buyer-step{background:var(--v6-panel)!important;border-color:#91a8b8!important;color:var(--v6-ink)}
+.wei-owner-page .feedback-board article h3,.wei-owner-page .wei-record-caption h3{color:var(--v6-ink)!important}
+.wei-owner-page .wei-case-story,.wei-owner-page .wei-paired-photos figure,.wei-owner-page .wei-paired-photos .image-wrap>img{background:var(--v6-panel);border-color:#a4b8c6}
+.wei-owner-page .wei-case-story{padding:clamp(12px,3vw,28px)}
+.wei-owner-page .wei-case-kicker,.wei-comparison-note{color:#304d61}
+.wei-comparison-note{margin:14px 0 0;font-size:.91rem}
+.wei-owner-page .wei-paired-photos figcaption strong,.wei-record-caption strong{color:#8e2d24}
+.buyer-page :is(.step-number,.selector-shot,.phone-shot){border-color:#99aec0}
+.wei-filmrail{overflow-x:hidden}
+.wei-filmtrack{animation-delay:var(--wei-film-delay,0s)}
+.wei-filmrail:hover .wei-filmtrack,.wei-filmrail:focus .wei-filmtrack{animation-play-state:running}
+.wei-filmrail.wei-film-paused{overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.wei-filmrail.wei-film-paused .wei-filmtrack{animation:none!important;transform:none;will-change:auto}
+.wei-film-toggle{min-height:44px}
+.wei-nav-hint{display:none}
+.wei-record-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wei-record-caption p{font-size:clamp(.76rem,2.4vw,.98rem);white-space:nowrap}
+.wei-record-caption p strong{display:inline}
+@media(max-width:760px){
+ .wei-first-choice .choice-grid{grid-template-columns:minmax(0,1fr)}
+ .wei-first-choice .choice-card{min-height:50px;padding:10px 13px}
+ .wei-first-choice .choice-card b{display:block}
+ .wei-icon-dock{right:max(4px,env(safe-area-inset-right));gap:3px}
+ .wei-icon-dock a{width:44px;min-width:44px;height:44px;min-height:44px}
+ .wei-icon-dock a svg{height:22px;width:22px}
+ main section.pad:not(.wei-cases){padding-right:max(52px,env(safe-area-inset-right))!important}
+ .wei-owner-page .private-hero{padding-right:max(52px,env(safe-area-inset-right))!important}
+ .wei-owner-page #contact{margin-right:52px;width:calc(100% - 66px)}
+ body.wei-owner-page .site-header{display:grid;grid-template-columns:minmax(0,1fr);padding:5px 12px 4px;gap:1px;position:sticky;top:0;z-index:45}
+ body.wei-owner-page .site-header nav{display:flex!important;gap:3px;max-width:100%;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#8ba3b5 transparent;padding:0 23px 0 0;overscroll-behavior-inline:contain}
+ body.wei-owner-page .site-header nav a{flex:0 0 auto;white-space:nowrap;display:flex;align-items:center;min-height:44px;font-size:.91rem;padding:0 9px}
+ body.wei-owner-page .site-header nav a:focus-visible{outline-offset:-3px}
+ body.wei-owner-page .site-header .menu-button{display:none!important}
+ body.wei-owner-page .wei-nav-hint{position:absolute;right:9px;bottom:8px;display:grid;place-items:center;pointer-events:none;width:22px;height:38px;color:#e6eff7;font-size:1.3rem;background:linear-gradient(90deg,#142c4000,#142c40 38%)}
+ .wei-owner-page [id]{scroll-margin-top:115px}
+ .wei-record-grid,.wei-record-grid:not(.wei-record-extra){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wei-record-grid:not(.wei-record-extra) .record-card:first-child{grid-column:auto}
+ .wei-owner-page .wei-case-story{padding:0;border:0;background:transparent}
+ .wei-owner-page .wei-paired-photos figure{padding:8px}
+ .wei-owner-page .wei-paired-photos figcaption b{font-size:clamp(.85rem,3.6vw,1rem)}
+ .wei-comparison-note{color:#f2f6f9}
+ .wei-owner-page .wei-case-story>header :is(h3,p){color:#f2f6f9}
+}
+@media(prefers-reduced-motion:reduce){.wei-filmrail{overflow-x:auto}}
+@media(max-width:760px){
+ body.wei-owner-page .site-header{height:auto}
+ body.wei-owner-page .site-header nav{margin-left:0;grid-row:2}
+ body.wei-owner-page [id]{scroll-margin-top:115px}
+}
+.wei-paired-photos figcaption .wei-phrase{margin-top:2px}
+/* Restore contrast and avoid isolated ideographs in narrow mobile cards. */
+.wei-owner-page :is(#situations,#records,#packaging,#method,#feedback) .section-heading>span,
+.buyer-page #steps .section-heading>span{color:#e6eff6!important}
+.wei-owner-page :is(#situations,#records,#packaging,#method,#feedback) .section-heading p strong{color:inherit}
+.wei-owner-page #situations .swipe-hint{color:#e6eff6}
+.wei-owner-page .section-action{background:#243f54;border-color:#7895a9}
+.site-footer{background:#dce6ec}
+.wei-owner-page .wei-record-grid .record-card .wei-record-caption strong{font-size:1em;font-weight:900}
+@media(max-width:760px){
+ body.wei-owner-page{padding-top:0}
+ .wei-owner-page #situations .section-heading h2{white-space:normal}
+ .wei-owner-page #contact h2{font-size:clamp(1.55rem,7.6vw,2.7rem)}
+ .wei-owner-page #contact .contact-copy .contact-subtitle{font-size:clamp(1rem,4.5vw,1.4rem)}
+ .wei-owner-page .wei-record-grid .record-card{padding:7px 6px 15px}
+}
+@media(max-width:760px){
+ .wei-owner-page :is(.card-row,.feedback-board){margin-right:0!important;padding-right:0!important}
+ .wei-owner-page .wei-record-grid .record-card h3{margin-inline:0;font-size:clamp(.91rem,3.8vw,1.1rem)}
+ .wei-owner-page #contact .phone-button{white-space:nowrap;font-size:clamp(.8rem,4.7vw,1.2rem);padding-inline:10px}
+ .wei-cases .wei-filmrail{margin-right:32px}
+}
+.wei-owner-page .wei-record-grid .wei-nine-day .wei-record-caption strong{color:#bd1723}
+.wei-nine-day{position:relative}
+.wei-nine-day.wei-pulse-once::after{content:"";position:absolute;inset:1px;border:2px solid #cc3340;border-radius:inherit;pointer-events:none;opacity:0;animation:wei-nine-day 920ms ease-out 1}
+@keyframes wei-nine-day{0%,100%{opacity:0}34%{opacity:1}70%{opacity:.30}}
+@media(prefers-reduced-motion:reduce){.wei-nine-day.wei-pulse-once::after{animation:none}}

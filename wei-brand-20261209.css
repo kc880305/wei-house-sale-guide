@@ -168,3 +168,44 @@ body{color:var(--text)}
 .profile-copy .wei-hero-proofrow .profile-proof{box-shadow:0 6px 15px #12233334!important}
 @media(max-width:900px){.profile-copy .wei-hero-proofrow{margin-inline:auto}}
 @media(max-width:650px){.profile-copy .wei-hero-proofrow{margin-inline:0}}
+
+/* Public-only mobile and placement refinements */
+:root{--wei-canvas:#e8eef2;--wei-mist:#f4f7fa;--wei-slate:#dce6ec;--wei-border:#a9becb}
+body{background:var(--wei-canvas)}
+.profile-copy .profile-story .wei-bio-phrase{display:inline;white-space:nowrap}
+.profile-section .profile-proof{position:absolute;min-width:145px;padding:12px 15px;border-radius:16px;background:#f5f8fb!important;border-color:#bdcbd3!important}
+.profile-section .profile-proof strong{font-size:23px}
+.profile-section .profile-proof span{font-size:12px}
+.profile-section .profile-proof-one strong{color:var(--red)!important;-webkit-text-fill-color:var(--red)}
+.wei-launching .profile-proof{visibility:hidden}
+.wei-cases .wei-film-card figcaption span{color:#ffe1a4!important;background:#3a4e5c;padding:2px 5px;border-radius:4px}
+.wei-cases .wei-film-card figcaption strong{color:#f5f9fd!important}
+.wei-owner-page #packaging,.buyer-page .buyer-step,.wei-owner-page #contact .contact-card,.wei-record-grid .record-card{background:var(--wei-mist)!important;border-color:var(--wei-border)!important}
+.section-soft,.buyer-journey,.contact-section,.pad.strategy,.pad.profile,.wei-owner-page .records-section{background:var(--wei-canvas)!important}
+.wei-owner-page #feedback,.simple-footer{background:var(--wei-slate)!important}
+.wei-case-story,.wei-record-more summary,.wei-case-timeline li,.wei-paired-photos figure,.wei-paired-photos .image-wrap>img{background:var(--wei-mist);border-color:var(--wei-border)}
+.wei-case-timeline li:last-child,.wei-record-grid .wei-case-featured{border:2px solid #55758a!important}
+.wei-case-timeline li:last-child strong,.wei-record-caption strong{color:#9b3227}
+.wei-record-extra{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wei-icon-dock .wei-ln{margin-bottom:0}
+.wei-icon-dock .wei-ln b{display:none!important}
+@media(max-width:760px){
+ .profile-section .profile-proof{min-width:122px;padding:10px 9px}
+ .profile-section .profile-proof strong{font-size:19px}
+ .profile-section .profile-proof span{font-size:11px}
+ .wei-icon-dock{flex-direction:column;gap:5px;right:max(4px,env(safe-area-inset-right));bottom:max(7px,env(safe-area-inset-bottom))}
+ .wei-icon-dock a{width:34px;min-width:34px;height:34px;min-height:34px}
+ .wei-icon-dock a svg{height:18px;width:18px}
+ main section.pad:not(.wei-cases){padding-right:max(44px,env(safe-area-inset-right))!important}
+ .wei-owner-page .private-hero{padding-right:max(44px,env(safe-area-inset-right))!important}
+ .wei-owner-page #contact{margin-right:44px;width:calc(100% - 60px);padding-right:20px}
+ .wei-case-story{padding:0;background:none;border:0}
+ .wei-case-story .wei-paired-photos{grid-template-columns:minmax(0,1fr);gap:16px}
+ .wei-paired-photos figure{padding:10px}
+ .wei-paired-photos figcaption b{font-size:16px}
+ .wei-record-extra{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:365px){.profile-section .profile-proof{min-width:103px;padding:8px 6px}.profile-section .profile-proof strong{font-size:17px}.profile-section .profile-proof span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.wei-launching .profile-proof{visibility:visible!important}}
+.profile-copy .profile-story .wei-bio-phrase{display:inline-block}
+.wei-owner-page #records,.wei-owner-page #method,.buyer-page #steps{background:var(--wei-canvas)!important}

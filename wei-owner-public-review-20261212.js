@@ -28,7 +28,7 @@
   const sub=el('p','review-contact-sub',read(q('.contact-subtitle',srcCopy)));
   const publicText=()=>qa(':scope > span.wei-v9-desktop-copy, :scope > span:not([class])',srcDetail).map(read).join('');
   const detail=el('p','review-contact-detail',full?read(srcDetail):publicText());
-  const action=el('a','review-contact-link',full?'加入官方 LINE，聊聊我家怎麼賣':'請俊緯看看我家怎麼賣');action.href=full?url:'#owner-claim';
+  const action=el('a','review-contact-link','加入官方 LINE，聊聊我家怎麼賣');action.href=url; action.target='_blank'; action.rel='noopener noreferrer';
   copy.append(title,sub,detail,action);
   const card=el('div','review-contact-person');
   const portrait=el('div','review-contact-portrait');
@@ -87,22 +87,18 @@
    photoZoom(q('img',show));
   }
   const maincta=q('#top .primary-button');if(maincta){
-   maincta.href='#owner-claim';maincta.textContent='領取完整成交策略';
+   maincta.href=url;maincta.target='_blank';maincta.rel='noopener noreferrer';maincta.textContent='加入官方 LINE，詢問完整成交策略';
    const cases=q('#top .hero-actions a[href="#records"]'); if(cases)maincta.before(cases);
   }
-  qa('nav a[href="#method"]').forEach(a=>{a.href='#owner-claim';a.textContent='領取完整成交策略';});
   summary?.remove();
   const items=qa('#situations article');
   const additions=[['先掌握價格、','流程與準備方向，','再決定下一步。'],['遇到詢問少、','帶看少或回報不清楚，','先找出原因。'],['先了解房子的','市場位置與可能價格。'],['先比較不同銷售方式，','再選適合自己的做法。']];
   if(items.length===4)items.forEach((card,i)=>{const p=q('p:last-of-type',card);if(p)p.replaceChildren(...additions[i].flatMap((part,n)=>n?[el('wbr'),el('span','review-read-phrase',part)]:[el('span','review-read-phrase',part)]));});
   if(records){
    const intro=q('.section-heading p',records);if(intro)intro.innerHTML='以下為 <strong class="review-partial">部分</strong> 成交案例';
-   qa('a[href="#owner-claim"]',records).forEach(a=>a.textContent='領取完整成交策略');
    qa('.wei-record-caption p',records).forEach(p=>{const n=p.textContent.match(/(\d+)\s*天/);if(n)p.innerHTML='委託到成交 <strong class="review-days">'+n[1]+' 天</strong>';});
   }
   compare(q('#packaging .wei-paired-photos'),false);
-  q('#owner-claim .claim-kicker')?.remove();
-  qa('#owner-claim span,#owner-claim small,#owner-claim p').filter(x=>x.textContent.trim()==='屋主限定｜手機驗收').forEach(e=>e.remove());
   feedback();
   contact(q('#contact'),false);
  }

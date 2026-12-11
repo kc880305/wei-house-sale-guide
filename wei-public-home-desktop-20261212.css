@@ -1,0 +1,23 @@
+/* Leave approved mobile/tablet breakpoints unchanged. */
+@media (min-width:961px) {
+  main.home-page > .wei-cases {
+    width:100%;
+    max-width:none;
+    padding:24px 0 27px;
+    overflow:hidden;
+  }
+  main.home-page > .wei-cases .section-heading {
+    margin:0 auto 13px;
+    padding-inline:20px;
+  }
+  main.home-page > .wei-cases .section-heading h2 { margin-block:3px 0; }
+  main.home-page > .wei-cases .section-heading p { margin-block:2px 0; }
+  main.home-page > .wei-cases .wei-filmcontrols { padding-inline:24px; }
+  main.home-page > .wei-cases .wei-filmrail {
+    width:100%;
+    max-width:none;
+    margin-inline:0;
+    border-radius:0;
+  }
+  main.home-page > #profile .profile-layout { grid-template-columns:minmax(0,1fr) minmax(0,430px); }
+}

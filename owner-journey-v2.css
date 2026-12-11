@@ -1,0 +1,41 @@
+.wei-v9-motion-control{display:none!important}
+.wei-owner-page #top .hero-copy h1,.wei-owner-page #top .hero-copy h1 *{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
+.wei-owner-page #top .hero-copy h1{min-block-size:0;white-space:normal}
+.wei-owner-page #top .hero-actions a{min-height:46px}
+.wei-owner-page #top .hero-actions .action-secondary{border:1px solid #a4bfcd;border-radius:12px;padding:10px 15px;justify-content:center;display:inline-flex;align-items:center}
+.wei-owner-page .journey-summary,.wei-owner-page #owner-claim{scroll-margin-top:96px}
+.wei-owner-page .journey-summary{background:#142e43;color:#f4f9fc}
+.wei-owner-page .journey-summary .section-heading h2,.wei-owner-page .journey-summary .section-heading p{color:#f5f9fd!important}
+.wei-owner-page .journey-checklist{list-style:none;margin:16px auto;padding:0;display:grid;gap:7px;max-width:765px;color:#eef6fa}
+.wei-owner-page .journey-checklist li{padding:11px 14px;border:1px solid #58798f;border-radius:11px;background:#203f54;display:grid;grid-template-columns:4rem minmax(0,1fr);gap:8px}
+.wei-owner-page .journey-checklist strong{color:#ffe0a1}
+.wei-owner-page .journey-note{margin:9px auto 15px;color:#d0e2eb;text-align:center;font-size:.9rem}
+.wei-owner-page .journey-actions{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:10px}
+.wei-owner-page .journey-text-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#edf6fc;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){
+ .wei-owner-page #top .hero-actions{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch}
+ .wei-owner-page #top .hero-actions a{width:100%}
+  body.wei-owner-page main>#method.journey-summary{padding-right:max(67px,calc(env(safe-area-inset-right) + 62px))!important}
+ .wei-owner-page .journey-checklist li{grid-template-columns:minmax(0,1fr);gap:2px}
+ .wei-owner-page .journey-actions{display:grid;grid-template-columns:minmax(0,1fr);text-align:center}
+}
+.wei-owner-page .journey-showing{background:#1c384c;color:#eaf4fb}
+.wei-owner-page .journey-showing .section-heading :is(h2,p){color:#eaf4fb!important}
+.wei-owner-page .journey-showing figure{max-width:665px;margin:14px auto 0}
+.wei-owner-page .journey-showing img{display:block;width:100%;height:auto;max-height:500px;object-fit:contain;border-radius:12px;background:#102b3e}
+.wei-owner-page .journey-showing figcaption{text-align:center;margin-top:8px;font-size:.85rem;color:#dceaf2}
+@media(max-width:760px){body.wei-owner-page main>section.journey-showing{padding-right:max(67px,calc(env(safe-area-inset-right) + 62px))!important}}
+
+/* Make headings and explanatory copy readable without relying on a gold accent or animation. */
+.wei-owner-page :is(.journey-summary,.journey-showing) .section-heading h2,
+.wei-owner-page #owner-claim h2{letter-spacing:normal!important;line-height:1.26!important;text-wrap:balance;white-space:normal!important}
+.wei-owner-page #journey-showing-title{color:#fff!important;-webkit-text-fill-color:#fff!important;animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+.wei-owner-page #journey-showing-title>span{display:inline-block;color:inherit!important;-webkit-text-fill-color:inherit!important;white-space:nowrap}
+.wei-owner-page .journey-showing p,.wei-owner-page .journey-showing figcaption{color:#eaf4fb!important;-webkit-text-fill-color:#eaf4fb!important;font-size:1rem;line-height:1.55;white-space:normal!important}
+.wei-owner-page #owner-claim .claim-result{font-size:1rem;color:#dbeaf3}
+@media(max-width:760px){
+ .wei-owner-page :is(.journey-summary,.journey-showing) .section-heading h2,
+ .wei-owner-page #owner-claim h2{font-size:clamp(23px,6.2vw,30px)!important}
+ .wei-owner-page .journey-showing .section-heading{margin-bottom:14px!important}
+ .wei-owner-page #owner-claim .claim-grid label{font-size:1rem}
+}

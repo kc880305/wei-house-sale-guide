@@ -1,0 +1,79 @@
+/* Full-width color fields; equal gutters on both sides of the reading column. */
+@media(max-width:760px){
+ :root{--wei-reading-gutter:clamp(16px,4.8vw,24px)}
+ body.wei-owner-page main>section.pad:not(.wei-cases),body.wei-owner-page main>#method.journey-summary,
+ body.wei-owner-page main>section.journey-showing,body.wei-owner-page main>#contact,
+ body.wei-owner-page main>.private-hero,body.wei-owner-page main>#owner-claim{
+  box-sizing:border-box;padding-inline:var(--wei-reading-gutter)!important
+ }
+ body.wei-owner-page main>#owner-claim{width:calc(100% - 2 * var(--wei-reading-gutter));max-width:740px;margin-inline:auto}
+ html.wei-private-reading main>.hero,html.wei-private-reading main>.pad,html.wei-private-reading main>footer{
+  padding-inline:var(--wei-reading-gutter)!important
+ }
+ html.wei-private-reading main>.hero::before{inset:0}
+ html.wei-private-reading main>.hero .visual{max-width:400px;margin-inline:auto}
+ html.wei-private-reading main>.hero :is(.hero-subtitle,.questions){line-height:1.55}
+ html.wei-private-reading main>.hero .questions>span{min-width:0;overflow-wrap:anywhere}
+ html.wei-private-reading main>.pad{padding-block:clamp(36px,9vw,58px)}
+ html.wei-private-reading main>.pad :is(p,li,figcaption),html.wei-private-reading main>.hero .hero-subtitle{
+  line-height:1.65;letter-spacing:normal;overflow-wrap:anywhere
+ }
+ html.wei-private-reading main>.pad .section-heading{margin-bottom:18px}
+ html.wei-private-reading main>.pad .section-heading :is(h2,p,small),html.wei-private-reading main>.contact :is(h2,p){
+  letter-spacing:normal!important;white-space:normal!important
+ }
+ html.wei-private-reading main>.pad .section-heading h2,html.wei-private-reading main>.contact h2{
+  font-size:clamp(24px,7vw,30px)!important;line-height:1.27!important;color:#f5f9fd!important;
+  -webkit-text-fill-color:#f5f9fd!important;overflow-wrap:normal;text-wrap:balance
+ }
+ html.wei-private-reading main>.pad .section-heading :is(p,small),html.wei-private-reading main>.contact .contact-copy p{
+  font-size:1rem!important;line-height:1.6!important;color:#dfeaf2!important;
+  -webkit-text-fill-color:#dfeaf2!important
+ }
+ html.wei-private-reading main>.pad .section-heading small span{display:block}
+ html.wei-private-reading main>.pad :is(.steps,.audgrid,.matched-cases) article p{
+  font-size:1rem!important;color:#203748!important;-webkit-text-fill-color:#203748!important
+ }
+ html.wei-private-reading main>.pad :is(.steps,.audgrid,.matched-cases) article h3{
+  line-height:1.3;letter-spacing:normal
+ }
+ html.wei-private-reading main>#secrets .secret-heading h3{color:#173349!important;-webkit-text-fill-color:#173349!important;line-height:1.35;margin-block:6px 13px;white-space:normal!important;letter-spacing:normal}
+ html.wei-private-reading main>#secrets .secret:first-of-type .before{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px
+ }
+ html.wei-private-reading main>#secrets .secret:first-of-type .before>figure{
+  min-width:0;width:100%;margin:0;border-radius:13px;overflow:hidden
+ }
+ html.wei-private-reading main>#secrets .secret:first-of-type .before button{display:block;width:100%;margin:0}
+ html.wei-private-reading main>#secrets .secret:first-of-type .before img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#132d40}
+ html.wei-private-reading main>#secrets .secret:first-of-type .before figcaption{
+  box-sizing:border-box;padding:10px 13px;white-space:normal!important;background:#213c51!important;
+  color:#edf5fa!important;-webkit-text-fill-color:#edf5fa!important
+ }
+ html.wei-private-reading main>#secrets .secret:first-of-type .before figcaption :is(span,b){display:block;white-space:normal!important;color:#edf5fa!important;-webkit-text-fill-color:#edf5fa!important}
+ html.wei-private-reading main>#secrets .secret:first-of-type .before figcaption b{color:#ffe1a3!important;-webkit-text-fill-color:#ffe1a3!important}
+
+ /* A single control sits in the corner; the three vertical links expand only on request. */
+ body.wei-owner-page .wei-contact-dock.wei-icon-dock.wei-fold-dock,
+ html.wei-private-reading main>.wei-contact-dock.wei-icon-dock.wei-fold-dock{
+  position:fixed!important;right:max(9px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));
+  width:auto!important;padding:0!important;border:0!important;background:transparent!important;z-index:41
+ }
+ .wei-fold-dock details{position:relative;margin:0}
+ .wei-fold-dock details>summary{
+  list-style:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;
+  color:#f3f8fc;background:#235269;border:1px solid #9cbcc9;box-shadow:0 5px 16px #06182260;
+  cursor:pointer;line-height:1.05;font-size:.8rem;font-weight:750
+ }
+ .wei-fold-dock details>summary::-webkit-details-marker{display:none}
+ .wei-fold-dock details>summary:focus-visible{outline:3px solid #ffdc91;outline-offset:3px}
+ .wei-fold-dock details>.wei-fold-options{
+  position:absolute;right:0;bottom:59px;display:grid;gap:10px;
+  background:#163247;padding:8px;border:1px solid #6d95a9;border-radius:50px;box-shadow:0 5px 20px #07172366
+ }
+ .wei-fold-dock details:not([open])>.wei-fold-options{display:none}
+ .wei-fold-dock details:not([open])>[data-when-open],.wei-fold-dock details[open] [data-when-closed],.wei-fold-dock details:not([open]) [data-when-open]{display:none}
+ .wei-fold-dock .wei-fold-options>a{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important}
+ body.wei-owner-page>footer,html.wei-private-reading main>footer{padding-bottom:max(76px,calc(env(safe-area-inset-bottom) + 64px))!important}
+}
+

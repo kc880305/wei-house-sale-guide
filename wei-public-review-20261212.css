@@ -1,0 +1,739 @@
+.review-home-anchor,.review-home-slot{display:none}
+.review-zoom{display:block;box-sizing:border-box;background:transparent;border:0;padding:0;margin:0;width:100%;cursor:zoom-in;text-align:inherit;color:inherit}
+.review-zoom:focus-visible,.review-close:focus-visible{outline:3px solid #ffd582;outline-offset:3px}
+.review-photo-dialog{box-sizing:border-box;background:#122d42;color:#fff;border:1px solid #7992a4;border-radius:16px;padding:10px;max-width:min(95vw,950px);max-height:92vh;overflow:auto}
+.review-photo-dialog::backdrop{background:#050d17dd}
+.review-photo-dialog img{display:block;width:auto;max-width:100%;max-height:75vh;margin:auto;object-fit:contain}
+.review-close{display:block;margin:0 0 8px auto;border-radius:8px;padding:8px 14px;min-height:44px;border:1px solid #b4c5d6;background:#254960;color:#fff;font:inherit}
+.claim-honor{margin:0;padding:0;min-inline-size:0;border:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#owner-claim .claim-honor legend{font-weight:700;margin-bottom:3px}
+#owner-claim .claim-honor label{display:inline-flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+#owner-claim .claim-honor input{width:17px;min-width:17px;height:17px;min-height:17px;padding:0;margin:0;appearance:auto;accent-color:#ffcf79}
+.review-milestones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-column:1/-1}
+.review-milestones article{display:grid;align-content:start;gap:4px;border:1px solid #69849a;border-radius:12px;padding:10px;background:#19384e;color:#eff7fe;min-width:0}
+.review-milestones small{color:#dbe8f0;line-height:1.45;font-size:.875rem}
+.review-milestones strong{color:#ffdf9f;line-height:1.3;font-size:clamp(1rem,4vw,1.2rem)}
+.review-milestones span{line-height:1.5}
+html main>.hero .review-back{min-height:44px;border:1px solid #7b98ab;border-radius:9px;padding:5px 12px;text-decoration:none}
+.review-rail-tip{color:#dbe8f0;font-size:1rem;text-align:center}
+html main>#records .review-record-photo{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#19344a}
+html main>#records .review-zoom{border-radius:12px 12px 0 0;overflow:hidden;margin-bottom:8px}
+html main>#records .match-intro strong{color:#ffdf9f!important;-webkit-text-fill-color:#ffdf9f!important}
+html main>#records :is(.record-case,.matched-cases article){border:1px solid #d69b66;box-shadow:0 0 0 1px #cd886129;animation:review-edge 3.4s ease-in-out infinite}
+html main .review-days,html main>#records .period strong{font-style:normal;color:#ce1728!important;-webkit-text-fill-color:#ce1728!important;font-weight:850;white-space:nowrap;animation:review-glow 3.1s ease-in-out infinite}
+html main .review-milestones .review-days,html main>#secrets .review-days,.wei-owner-page main .review-days{color:#ff6f77!important;-webkit-text-fill-color:#ff6f77!important}
+html main>.contact{background:#19364c!important;color:#f1f7fc!important}
+html main>.contact .contact-meeting,html main>.contact a.contact-button{min-height:48px}
+@keyframes review-edge{0%,100%{box-shadow:0 0 0 1px #f6996a25}50%{box-shadow:0 0 9px 2px #ff907a65}}
+@keyframes review-glow{0%,100%{text-shadow:0 0 0 #ff646400}50%{text-shadow:0 0 10px #ff646479}}
+@media(max-width:760px){
+ body:has(.review-home-slot) .profile-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:15px!important}
+ body:has(.review-home-slot) .profile-layout .profile-copy{display:contents!important}
+ body:has(.review-home-slot) .profile-layout .wei-intro{order:0!important;text-align:center}
+ .review-home-slot{display:block;order:1;min-width:0}
+ .review-home-slot .wei-cases{margin:0!important;padding:6px 0 11px!important;width:100%;overflow:hidden}
+ .review-home-slot .section-heading{margin:0 0 4px!important}.review-home-slot .section-heading :is(span,p){display:none}
+ body:has(.review-home-slot) .profile-layout .wei-v9-home-story{order:2!important}
+ body:has(.review-home-slot) .profile-layout .profile-visual{order:3!important;margin-inline:auto;min-width:0;max-width:100%}
+ body:has(.review-home-slot) .profile-layout #choose{order:4!important}
+ body:has(.review-home-slot) .profile-layout .profile-result{order:5!important}
+ body.wei-owner-page .wei-contact-dock.wei-icon-dock,html.wei-private-reading .wei-contact-dock.wei-icon-dock{
+  display:flex!important;flex-direction:column!important;align-items:center!important;position:fixed!important;
+  width:auto!important;right:max(6px,env(safe-area-inset-right))!important;bottom:max(14px,env(safe-area-inset-bottom))!important;gap:9px!important;
+ }
+ body.wei-owner-page .wei-contact-dock.wei-icon-dock>a,html.wei-private-reading .wei-contact-dock.wei-icon-dock>a{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important}
+ body.wei-owner-page main #packaging .wei-paired-photos,html.wei-private-reading body main #secrets .secret:first-of-type .before{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ html.wei-private-reading main>#secrets .secret:first-of-type .before figcaption{padding:7px!important;font-size:.875rem!important}
+ html.wei-private-reading main>#secrets .secret.photo .review-zoom img{aspect-ratio:4/3;object-fit:contain}
+ html.wei-private-reading main>.hero .review-milestones{order:7}
+ html.wei-private-reading main .seller-cases,html.wei-private-reading main .matched-cases,html.wei-private-reading main>#strategy .steps{
+  display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc(100% - 32px)!important;gap:12px;
+  overflow-x:auto!important;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;touch-action:pan-x pan-y;min-width:0;
+  padding:5px 1px 11px!important;box-sizing:border-box
+ }
+ html.wei-private-reading main :is(.seller-cases,.matched-cases,.steps)>article{min-width:0;width:auto!important;scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:reduce){html main :is(.review-days,.record-case,.matched-cases article,.period strong){animation:none!important}}
+
+/* Keep the figure comparison and the advisor treatment consistent across views. */
+.wei-owner-page main #packaging .review-compare,html.wei-private-reading body main #secrets .secret:first-of-type .review-compare{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1px!important;overflow:hidden;border:1px solid #879eaf;border-radius:13px;background:#a9bbca;max-width:100%;padding:0!important
+}
+html body main .review-compare>figure{border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;background:#eff5f9!important;min-width:0}
+html body main .review-compare figure button{border:0!important;border-radius:0!important;display:block;width:100%;padding:0}
+html body main .review-compare figure img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:0!important}
+.wei-owner-page main #packaging .review-compare figcaption,
+html.wei-private-reading body main #secrets .secret:first-of-type .review-compare figcaption{
+ background:#eff5f9!important;color:#172c3d!important;-webkit-text-fill-color:#172c3d!important;
+ padding:8px 3px!important;min-height:54px;line-height:1.42;box-sizing:border-box;text-align:center
+}
+html.wei-private-reading body main #secrets .secret:first-of-type .review-compare figcaption span,
+.wei-owner-page main #packaging .review-compare figcaption span{
+ display:block;color:#172c3d!important;-webkit-text-fill-color:#172c3d!important;font-size:clamp(.74rem,3.25vw,.97rem)!important;white-space:normal!important;
+}
+html body main .review-compare figcaption .review-before-caption{white-space:nowrap!important}
+html.wei-private-reading body main #secrets .secret:first-of-type .review-compare figcaption .review-days,
+.wei-owner-page main #packaging .review-compare figcaption .review-days{color:#c91729!important;-webkit-text-fill-color:#c91729!important}
+.review-partial{font-size:1.08em;display:inline-block;color:#213348;background:#ffdd92;border-radius:5px;padding:0 6px;font-weight:850}
+body.wei-owner-page main #records .review-days{color:#cc1727!important;-webkit-text-fill-color:#cc1727!important}
+body.wei-owner-page main #owner-claim{
+ background:#1c384e!important;border-color:#57748a!important;color:#f0f6fa!important
+}
+body.wei-owner-page main #owner-claim :is(.claim-grid legend,.claim-grid label,.claim-result){color:#edf6fa!important}
+body.wei-owner-page main #owner-claim input:not([type=radio]),body.wei-owner-page main #owner-claim select{background:#f6f9fc!important;color:#162e43!important}
+body:has(.review-home-slot) .simple-footer{background:#10283e!important;color:#dbe8f4!important;border-color:#435c73!important}
+body:has(.review-home-slot) .simple-footer *{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+html.wei-private-reading main>.review-private-bridge{
+ max-width:min(860px,calc(100% - 36px));margin:26px auto 8px;padding:14px 8px;text-align:center!important;
+ box-sizing:border-box
+}
+html.wei-private-reading main>.review-private-bridge p{text-align:center!important;margin:3px 0;color:#f2f7fb;font-size:clamp(.92rem,4.25vw,1.2rem)}
+html.wei-private-reading main>.review-private-bridge strong{color:#ffda9e!important}
+html.wei-private-reading main>.hero .review-milestones small{display:flex;gap:1px 4px;flex-wrap:wrap}
+html.wei-private-reading main>.hero .review-milestones small span{white-space:nowrap}
+html.wei-private-reading main>.hero .review-milestones article{background:#153148ed;border-color:#a0b4c4}
+html.wei-private-reading main>.hero .review-milestones .review-proof-copy{font-size:.88rem}
+html.wei-private-reading main>#records :is(.record-case,.matched-cases article){animation:none;border-color:#94aabb;box-shadow:none}
+html.wei-private-reading main>#records :is(.record-case,.matched-cases article).review-snap-flash{animation:review-snap 760ms ease-out 1 both}
+@keyframes review-snap{0%,100%{box-shadow:inset 0 0 0 1px #99afc0}28%{box-shadow:inset 0 0 0 3px #ff314d,0 0 8px #ff314d70;border-color:#ff314d}}
+html.wei-private-reading body main>#records .review-case-labels{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 7px;margin:0 0 7px}
+html.wei-private-reading body main>#records .review-case-labels .case-badges{position:static!important;inset:auto!important;display:flex;align-items:center;flex-wrap:wrap;gap:3px;padding:0;margin:0;min-width:0}
+html.wei-private-reading body main>#records .review-case-labels .case-badges span{font-size:.74rem!important;white-space:nowrap}
+html.wei-private-reading body main>#records :is(.seller-cases,.matched-cases)>article{
+ padding:0!important;position:relative;box-sizing:border-box;overflow:hidden;
+}
+html.wei-private-reading body main>#records .seller-cases .case-content{padding:11px 13px!important}
+html.wei-private-reading body main>#records .seller-cases .case-content .period{margin:5px 0 10px}
+html.wei-private-reading body main>#records .matched-cases article>:not(.review-zoom){margin-inline:13px}
+html.wei-private-reading body main>#records .matched-cases article>span{margin-top:10px}
+html.wei-private-reading body main>#records .review-zoom{margin:0!important;border-radius:0;overflow:hidden}
+html.wei-private-reading body main>#records .review-record-photo{object-fit:cover;background:#dbe5ed}
+html.wei-private-reading body main>#records .review-stamp{
+ position:static!important;inset:auto!important;transform:none!important;display:block;float:none;width:max-content;max-width:calc(100% - 26px);height:auto;
+ line-height:1.15;min-height:0;border-radius:5px;padding:5px 9px;margin:9px 13px 12px!important;color:#a8222b!important;background:#fff1ed;border:1px solid #ba4953;box-shadow:none
+}
+html.wei-private-reading body main>#secrets .showcase-gallery figure{position:relative;background:transparent!important;border:0;overflow:hidden}
+html.wei-private-reading body main>#secrets .showcase-gallery figure figcaption{
+ position:absolute;z-index:2;inset:auto 0 0;line-height:1.35;padding:18px 10px 8px;
+ color:white!important;-webkit-text-fill-color:#fff!important;background:linear-gradient(transparent,#0b1521e8)!important;pointer-events:none
+}
+html.wei-private-reading body main>#secrets .showcase-gallery figure button img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+html body main .review-contact{background:#173247!important;border:1px solid #526b80;border-radius:20px;box-sizing:border-box}
+html body main .review-contact .review-contact-title{
+ color:#f5f9ff!important;-webkit-text-fill-color:#f5f9ff!important;font-family:system-ui,"Noto Sans TC",sans-serif!important;
+ font-size:clamp(1.42rem,5.65vw,2.13rem)!important;font-weight:760!important;line-height:1.24!important;letter-spacing:normal!important
+}
+html body main .review-contact .review-advisor{background:#203e55!important;color:#edf6ff!important;border:1px solid #7994aa!important;border-radius:15px;text-align:center;min-width:0;box-sizing:border-box}
+html body main .review-contact .review-advisor :is(h3,p,b,span,small,a){color:#edf6ff!important;-webkit-text-fill-color:#edf6ff!important}
+html body main .review-contact .review-advisor img{
+ width:min(105px,38%);height:auto;aspect-ratio:1/1;object-fit:contain;display:block;margin:0 auto 8px;
+ border:0!important;border-radius:50%;background:#29475c!important;box-shadow:none!important
+}
+html body main .review-contact a:is(.contact-button,.contact-meeting){
+ box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;font-size:1rem;font-weight:730;
+ border-radius:9px;text-decoration:none;background:#096543!important;border-color:#83cbb2!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-align:center
+}
+@media(max-width:760px){
+ body:has(.review-home-slot) main #profile.profile-section{padding-inline:0!important}
+ body:has(.review-home-slot) .profile-layout{width:100%;max-width:none!important;box-sizing:border-box}
+ body:has(.review-home-slot) .profile-copy>:is(.wei-intro,.profile-story,#choose,.profile-result),body:has(.review-home-slot) .profile-layout>.profile-visual{margin-inline:clamp(16px,5vw,23px)}
+ .review-home-slot .wei-filmrail{margin-inline:0!important;width:100%;max-width:none!important;padding-inline:0!important}
+ html.wei-private-reading main>.hero .visual{max-width:min(100%,450px)!important;height:clamp(295px,83vw,412px)!important}
+ html.wei-private-reading main>.hero .visual .portrait{inset:5px 0 -2px!important}
+ html.wei-private-reading main>.hero .visual .portrait::before{background:#294b63!important}
+ html.wei-private-reading main>.hero .review-milestones{margin:-72px 6px 8px;z-index:5;position:relative;gap:7px}
+ html.wei-private-reading main>#records :is(.seller-cases,.matched-cases){
+  grid-auto-columns:calc(100% - 44px)!important;padding-inline:0 0!important;scroll-padding-inline:0
+ }
+ html.wei-private-reading body main>#records :is(.seller-cases,.matched-cases)>article{width:100%!important;max-width:none!important;min-width:0!important}
+ html body main .review-contact{
+  grid-template-columns:minmax(0,1fr)!important;justify-items:center;gap:22px!important;margin:22px auto!important;
+  width:calc(100% - 32px)!important;padding:21px 15px!important
+ }
+ html body main .review-contact .contact-copy{min-width:0;text-align:center}
+ html body main .review-contact .review-advisor{width:min(100%,435px)!important;padding:16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html.wei-private-reading main>#records :is(.record-case,.matched-cases article).review-snap-flash{animation:none!important;outline:2px solid #b92b3c;outline-offset:-2px}
+}
+
+/* Review corrections: one continuous footer, uncropped case photos and independent proof cards. */
+html:has(.review-home-slot){background:#142a3b!important}
+html body:has(.review-home-slot){background:#142a3b!important;min-height:100vh;margin:0}
+html body:has(.review-home-slot) main #profile.profile-section{
+ background:linear-gradient(transparent 64%,#142a3b 96%),radial-gradient(ellipse at 84% 25%,#344e5e 0%,#192f40 47%,transparent 77%) #142a3b!important
+}
+html body:has(.review-home-slot) .simple-footer{
+ background:#142a3b!important;border:0!important;box-shadow:none!important;margin-block-end:0!important;padding-bottom:max(90px,calc(env(safe-area-inset-bottom) + 70px))!important
+}
+html body:has(.review-home-slot) #profile .profile-result .wei-home-accomplishment{
+ color:#ffe29c!important;-webkit-text-fill-color:#ffe29c!important;font-weight:850
+}
+body.wei-owner-page #journey-showing-title>span{display:block!important;white-space:nowrap!important}
+body.wei-owner-page .journey-showing figcaption :is(strong,span){display:block}
+body.wei-owner-page .journey-showing figcaption strong{color:#ffe09d;font-size:1.14rem}
+body.wei-owner-page .journey-showing figcaption span{margin-block-start:3px}
+body.wei-owner-page main #records .review-partial{
+ display:inline;color:#ffdf94!important;-webkit-text-fill-color:#ffdf94!important;background:none!important;
+ border:0!important;padding:0 2px!important;text-shadow:0 0 10px #ffd675ab;animation:review-gold 3s ease-in-out infinite;
+}
+@keyframes review-gold{50%{text-shadow:0 0 14px #ffe29ace,0 0 4px #ffe29a80}}
+html body.wei-owner-page main #records .wei-record-grid article .wei-record-caption .review-days,
+html.wei-private-reading body main>#records .seller-cases .period>strong{
+ color:#c51328!important;-webkit-text-fill-color:#c51328!important;text-shadow:0 0 6px #ea234860
+}
+html body.wei-owner-page main>#owner-claim.owner-claim,html body.wei-owner-page main>section#owner-claim,
+html body.wei-owner-page main>section#contact.review-contact,html.wei-private-reading body main>section#contact.review-contact{
+ background:#1c384e!important;background-image:none!important;color:#f1f7fc!important
+}
+html body main section#contact.review-contact .review-advisor img{
+ width:100%!important;max-width:100%!important;height:clamp(205px,65vw,320px)!important;aspect-ratio:auto!important;
+ border-radius:19px!important;object-fit:contain;object-position:center bottom;margin:0 auto 10px!important;background:#29475c!important
+}
+html body main .review-compare{gap:4px!important;background:#eff5f9!important}
+.wei-owner-page main #packaging .review-compare,
+html.wei-private-reading body main #secrets .secret:first-of-type .review-compare{gap:4px!important;background:#eff5f9!important}
+html body main .review-compare>figure{background:transparent!important}
+html body main .review-compare figure img{aspect-ratio:5/4}
+html.wei-private-reading body main>.review-private-bridge{
+ display:block!important;position:static!important;width:calc(100% - 32px)!important;max-width:860px!important;
+ margin:20px auto!important;padding:12px 4px!important;transform:none!important;text-align:center!important
+}
+html.wei-private-reading body main>.review-private-bridge p{
+ display:block!important;position:static!important;width:100%!important;
+ margin:0 auto!important;text-align:center!important;font-size:clamp(.87rem,4.05vw,1.2rem)!important;line-height:1.52;
+ white-space:normal!important;text-wrap:balance
+}
+html.wei-private-reading body main>.review-private-bridge p+p{margin-block-start:4px!important}
+.review-branch-proof{display:none}
+html.wei-private-reading body main>#records .review-record-photo{
+ height:auto!important;width:100%;aspect-ratio:auto!important;max-height:none!important;object-fit:contain;display:block
+}
+html.wei-private-reading body main>#records :is(.record-case,.matched-cases article)::after{
+ content:"";position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 0 #f7334c;
+}
+html.wei-private-reading body main>#records :is(.record-case,.matched-cases article).review-snap-flash{
+ animation:none!important;
+}
+html.wei-private-reading body main>#records :is(.record-case,.matched-cases article).review-snap-flash::after{
+ animation:review-full-ring 900ms ease-out 1 both
+}
+@keyframes review-full-ring{0%,100%{box-shadow:inset 0 0 0 0 #ff304500}28%,52%{box-shadow:inset 0 0 0 3px #ff3045}}
+html.wei-private-reading body main>#records .matched-cases article>.review-matched-content{margin:0!important;padding:11px 12px 13px;background:#edf5fb}
+.review-matched-top{display:flex;align-items:flex-start;justify-content:space-between;gap:7px}
+.review-matched-identity{min-width:0}
+html.wei-private-reading body main>#records .matched-cases .review-stamp{
+ box-sizing:border-box;display:grid;place-content:center;white-space:nowrap;width:57px;height:50px;flex:0 0 57px;max-width:none;
+ margin:0!important;padding:0!important;background:transparent!important;color:#a31d30!important;border:3px double #a31d30!important;
+ border-radius:47% 48% 44% 48%!important;transform:rotate(-8deg)!important;font-size:.79rem;letter-spacing:.02em
+}
+html.wei-private-reading body main>#secrets .showcase-gallery figure figcaption{
+ border:0!important;border-radius:0!important;box-shadow:none!important;font-size:.98rem;
+ padding:20px 8px 6px;bottom:0;left:0;right:0
+}
+@media(max-width:760px){
+ body.wei-owner-page main #packaging .wei-case-story{padding-inline:0!important}
+ .wei-owner-page main #packaging .review-compare{width:100%!important}
+ html.wei-private-reading body main>.hero>.review-branch-proof{
+  order:8;grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  position:relative;margin:1px 6px 9px;z-index:4
+ }
+ html.wei-private-reading body main>.hero>.review-branch-proof>.proof{
+  position:static!important;inset:auto!important;box-sizing:border-box;min-width:0;max-width:none!important;width:100%!important;
+  margin:0!important;padding:6px;text-align:center;background:#f2ecdd!important;color:#172d40!important;
+ }
+ html.wei-private-reading body main>.hero>.review-branch-proof>.proof :is(span,strong){
+  color:#172d40!important;-webkit-text-fill-color:#172d40!important
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body.wei-owner-page main #records .review-partial,
+ html.wei-private-reading body main>#records :is(.record-case,.matched-cases article).review-snap-flash::after{animation:none!important}
+ html.wei-private-reading body main>#records :is(.record-case,.matched-cases article).review-snap-flash::after{box-shadow:inset 0 0 0 2px #be3343}
+}
+
+.wei-filmrail .wei-latest-sale img{object-fit:contain!important;background:#11344b}
+/* Restore the original full-size portrait and keep the stamp on plain paper. */
+html body main section#contact.review-contact .review-advisor img{height:320px!important}
+html.wei-private-reading body main>#records .matched-cases article>.review-matched-content{background:#fff!important}
+
+/* No carousel movement until its opening photo has arrived. */
+.wei-filmrail.wei-film-awaiting-intro .wei-filmtrack{animation:none!important;transform:none}
+.wei-filmrail.wei-film-docking .wei-filmgroup:first-child .wei-latest-sale img{visibility:hidden}
+.wei-sale-dock{position:fixed;inset:0;z-index:55;pointer-events:none}
+.wei-sale-dock-veil{position:absolute;inset:0;background:#12293bf5}
+.wei-sale-dock img{position:absolute;display:block;object-fit:contain;transform-origin:top left;border-radius:12px}
+.wei-sale-dock strong{position:absolute;inset-inline:0;text-align:center;color:#ffe29c;font-size:clamp(1.6rem,6vw,2.35rem);letter-spacing:.16em;line-height:1.25}
+@media(prefers-reduced-motion:reduce){.wei-sale-dock{display:none!important}.wei-filmrail.wei-film-docking .wei-filmgroup:first-child .wei-latest-sale img{visibility:visible}}
+@media(max-width:760px){
+ body:has(.review-home-slot) #profile .profile-copy .wei-v9-home-story{
+  width:auto;max-width:none;font-size:clamp(12.5px,4.18vw,19px);line-height:1.65
+ }
+ body:has(.review-home-slot) #profile .profile-layout .profile-visual{
+  width:min(calc(100% - 44px),420px)!important;max-width:100%;margin-inline:auto!important
+ }
+ body:has(.review-home-slot) #profile .profile-visual .profile-proof{padding:11px 10px;border-radius:14px}
+ body:has(.review-home-slot) #profile .profile-proof-one{left:50%;transform:translateX(-50%);top:4%}
+ body:has(.review-home-slot) #profile .profile-proof-two{left:2%;bottom:12%}
+ body:has(.review-home-slot) #profile .profile-proof-three{right:2%;bottom:3%}
+ body:has(.review-home-slot) #profile .profile-proof:not(.profile-proof-one){min-width:clamp(110px,33vw,146px)}
+ body:has(.review-home-slot) #profile .profile-proof:not(.profile-proof-one) strong{font-size:clamp(19px,5.5vw,24px)}
+ body:has(.review-home-slot) #profile .profile-proof:not(.profile-proof-one) span{font-size:clamp(11px,3.25vw,13px)}
+ html body:has(.review-home-slot) .simple-footer{padding-bottom:max(12px,calc(env(safe-area-inset-bottom) + 6px))!important}
+}
+
+html body.wei-owner-page main section.journey-showing h2#journey-showing-title{
+ white-space:nowrap;font-size:clamp(19px,5.8vw,35px)
+}
+.wei-owner-page .journey-showing figcaption .review-zoom-hint{
+ margin:0 0 7px;font-size:.88rem;color:#dcebf4
+}
+.wei-owner-page .review-read-phrase{white-space:nowrap;display:inline}
+html body.wei-owner-page main #records .section-action{
+ background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important
+}
+html body main #feedback .feedback-board>article>h3{font-size:clamp(16px,4.25vw,19px);line-height:1.38;min-height:1.4em}
+html body.wei-owner-page main>section#contact.review-contact,
+html.wei-private-reading body main>section#contact.review-contact{
+ width:100%!important;max-width:none!important;margin:0!important;padding:clamp(28px,5vw,65px) max(16px,calc((100vw - 1060px)/2))!important;
+ background:#162f43!important;border:0!important;border-radius:0!important;box-shadow:none!important
+}
+html body main section#contact.review-contact .review-advisor{
+ background:transparent!important;border:0!important;box-shadow:none!important
+}
+html body main section#contact.review-contact .review-advisor img{background:#243f52!important}
+@media(max-width:760px){
+ html body.wei-owner-page main #packaging .wei-case-story{width:100%!important;max-width:none!important;margin-inline:0!important}
+ html body.wei-owner-page main #packaging .review-compare{width:100%!important;max-width:none!important;gap:3px!important}
+ html body.wei-owner-page main #packaging .review-compare figure img{aspect-ratio:1/1}
+ html body.wei-owner-page main section#packaging{padding-inline:12px!important}
+}
+
+html.wei-private-reading body main>.review-private-bridge{
+ background:none!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important
+}
+html.wei-private-reading main>.review-private-bridge strong{color:inherit!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+html body main section#contact.review-contact .review-advisor img{
+ background:radial-gradient(ellipse at 50% 40%,#36566b 0%,#29465a 54%,transparent 84%)!important
+}
+/* Shared feedback cards and photo treatment before and after claiming. */
+html body main #feedback .feedback-board{align-items:start;gap:14px!important}
+html body main #feedback .feedback-board>.review-feedback-card{
+ box-sizing:border-box;border:1px solid #9fb3c3!important;border-radius:16px!important;
+ background:#edf4f8!important;color:#17364a!important;padding:14px!important;margin:0!important;box-shadow:none!important
+}
+html body main #feedback .feedback-board>.review-feedback-card h3{
+ display:block!important;text-align:center;margin:0 0 12px!important;color:#17364a!important;-webkit-text-fill-color:#17364a!important;
+ font:750 clamp(16px,4.25vw,19px)/1.4 system-ui,"Noto Sans TC",sans-serif!important
+}
+html body main #feedback .review-feedback-images{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+html body main #feedback .review-feedback-images figure{margin:0!important;background:transparent!important;border:0!important;padding:0!important}
+html body main #feedback .review-feedback-images img{display:block;width:100%!important;height:auto!important;max-height:none!important;border-radius:8px!important}
+html.wei-private-reading body main>#secrets .showcase-gallery figure{
+ overflow:hidden;background:#162f43!important;padding:0!important;border-radius:10px!important
+}
+html.wei-private-reading body main>#secrets .showcase-gallery figure :is(button,.review-zoom){
+ padding:0!important;background:transparent!important;line-height:0!important;border:0!important;display:block;width:100%!important
+}
+html.wei-private-reading body main>#secrets .showcase-gallery figure img{object-fit:cover!important;aspect-ratio:4/3!important;display:block!important}
+html.wei-private-reading body main>#secrets .showcase-gallery figure figcaption{
+ inset:auto auto 7px 7px!important;width:auto!important;height:auto!important;margin:0!important;
+ padding:4px 8px!important;background:#101f2de8!important;border-radius:4px!important;line-height:1.35
+}
+html.wei-private-reading body main>#secrets .showcase-gallery figure figcaption .review-gallery-label{color:white!important}
+.wei-filmrail .wei-latest-sale img{height:auto;aspect-ratio:4/3;background:#263f50}
+@media(max-width:760px){
+ html.wei-private-reading body main>.hero>.review-branch-proof{
+  order:7;margin:-49px 13px 0!important;align-self:end;gap:8px
+ }
+ html.wei-private-reading body main>.hero>.review-milestones{
+  order:8;margin:6px 13px 8px!important
+ }
+ html.wei-private-reading body main>.hero .visual .proof.p1{left:5px!important}
+ html.wei-private-reading body main>.hero .visual .proof.p2{right:5px!important}
+ html.wei-private-reading body main>.site-header,html body.wei-owner-page>.site-header,html body:has(.review-home-slot)>.site-header{
+  position:sticky!important;top:0!important;z-index:30;width:100%!important;max-width:100%!important;box-sizing:border-box;
+  background:#142c40!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  padding-inline:max(12px,env(safe-area-inset-left),env(safe-area-inset-right))!important;gap:10px
+ }
+ html.wei-private-reading body main>.site-header .brand{
+  display:flex!important;flex-wrap:nowrap;align-items:baseline;gap:2px;white-space:nowrap;
+  font-size:clamp(12px,3.8vw,18px)!important;min-width:0;line-height:1.32!important
+ }
+ html.wei-private-reading body main>.site-header .brand>*{font-size:1em!important;line-height:inherit!important;white-space:nowrap}
+ html.wei-private-reading body main>.site-header .menu-button{flex:0 0 44px}
+ html body main #feedback .feedback-board>.review-feedback-card{flex:0 0 86%;width:86%;scroll-snap-align:start;min-width:0}
+}
+
+html body main #feedback .review-feedback-images{
+ height:clamp(240px,74vw,330px);grid-auto-rows:minmax(0,1fr)!important;
+}
+html body main #feedback .review-feedback-images :is(figure,button,img){min-height:0;width:100%!important;height:100%!important}
+html body main #feedback .review-feedback-images img{object-fit:contain;object-position:center;background:#e3edf3}
+.wei-filmtrack{animation-delay:var(--wei-film-delay,.18s)}
+@media(max-width:760px){
+ html body.wei-owner-page>.site-header,html body:has(.review-home-slot)>.site-header{
+  position:fixed!important;inset:0 0 auto!important
+ }
+ html body.wei-owner-page main #packaging .wei-case-story{padding:0!important}
+ html body.wei-owner-page main #packaging .review-compare>figure :is(button,img){width:100%!important;max-width:none!important}
+ html body.wei-owner-page main #packaging .review-compare>figure img{aspect-ratio:1/1!important;height:auto!important;min-height:0}
+}
+
+@media(max-width:760px){
+ html.wei-private-reading body main #secrets .secret:first-of-type .review-compare{width:100%!important;max-width:none!important}
+ html.wei-private-reading body main #secrets .secret:first-of-type .review-compare>figure :is(button,img){width:100%!important;max-width:none!important}
+ html.wei-private-reading body main #secrets .secret:first-of-type .review-compare>figure img{aspect-ratio:1/1!important;height:auto!important;min-height:0}
+}
+
+/* Review: single shared contact section; only copy and destination vary. */
+html body main>section.review-contact-v3{
+ box-sizing:border-box;width:100%;max-width:none;margin:0;color:#edf3f8;background:#162f43;
+ padding:clamp(32px,6vw,74px) max(18px,calc((100% - 1080px)/2));
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,6vw,72px);align-items:start
+}
+html body main .review-contact-v3 :is(h2,h3,p){margin:0;white-space:normal;overflow-wrap:normal}
+.review-contact-v3 .review-contact-body{min-width:0;text-align:center;display:grid;justify-items:center;gap:13px}
+.review-contact-v3 .review-contact-heading{
+ font:750 clamp(21px,6.2vw,34px)/1.25 system-ui,"Noto Sans TC",sans-serif!important;letter-spacing:0;color:#fff!important
+}
+.review-contact-v3 .review-contact-sub{font:700 clamp(15px,4.25vw,19px)/1.5 system-ui,sans-serif;color:#ffe1a5}
+.review-contact-v3 .review-contact-detail{font:400 16px/1.75 system-ui,sans-serif;color:#e4edf4;max-width:36em;text-wrap:pretty}
+.review-contact-v3 .review-contact-link,.review-contact-v3 .review-person-tel{
+ box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;min-height:46px;text-decoration:none;
+ color:#fff;background:#126347;border:1px solid #8abfa9;border-radius:9px;padding:8px 14px;font:730 16px/1.35 system-ui,sans-serif
+}
+.review-contact-v3 .review-contact-person{
+ text-align:center;display:grid;justify-items:center;gap:8px;padding-top:20px;width:100%;min-width:0;border-top:1px solid #7793a9
+}
+.review-contact-v3 .review-contact-portrait{
+ width:100%;max-width:380px;height:320px;overflow:hidden;border-radius:16px;border:1px solid #aebfc1;
+ background:radial-gradient(ellipse at 50% 37%,#d9e2e1 0%,#a9c0c3 76%,#96b1b7 100%);
+ box-shadow:0 8px 28px #071b2b55
+}
+.review-contact-v3 .review-contact-portrait img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.review-contact-v3 .review-person-role{margin-top:5px!important;color:#ffe1a5;font:700 15px/1.3 system-ui,sans-serif}
+.review-contact-v3 .review-person-name{color:#fff;font:760 27px/1.2 system-ui,sans-serif}
+.review-contact-v3 .review-person-broker{display:grid;gap:4px;font:500 15px/1.45 system-ui,sans-serif;color:#e3edf3}
+.review-contact-v3 .review-person-broker small{font-size:13px}
+.review-contact-v3 .review-person-tel{margin-top:4px;background:transparent;border-color:#8ba3b4}
+html body:has(.review-home-slot) .simple-footer p{
+ border-top:1px solid #7793a9;padding-top:12px;width:min(100%,1080px);margin-inline:auto;text-align:center
+}
+.wei-sale-dock strong span{display:inline-block}
+html body .wei-filmrail .wei-latest-sale img{object-fit:cover!important;height:auto;aspect-ratio:4/3}
+html.wei-private-reading body main #records .review-latest-case .review-record-photo{
+ aspect-ratio:4/3!important;object-fit:cover!important
+}
+html.wei-private-reading body main #records .review-latest-case h3{white-space:nowrap}
+html body.wei-owner-page .journey-showing figcaption strong{
+ font-size:clamp(1.32rem,5.8vw,1.8rem);color:#ffe090!important;text-shadow:0 0 8px #f3c56d74
+}
+html body main #feedback .feedback-board article img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+html body main #feedback .feedback-board article :is(button.review-zoom,figure){display:block;width:100%;height:auto;padding:0;margin:0}
+html body.wei-owner-page main #packaging .review-compare,
+html.wei-private-reading body main #secrets .secret:first-of-type .review-compare{
+ outline:none!important;border:0!important;background:#eff5f9!important;box-shadow:none!important;padding:0!important;gap:3px!important
+}
+html body main :is(#packaging,#secrets) .review-compare figure :is(img,button){
+ display:block;margin:0!important;padding:0!important;outline-offset:-3px;line-height:0;border:0!important
+}
+html.wei-private-reading body main #secrets .secret.photo .showcase-gallery figure{
+ display:block!important;background:transparent!important;min-height:0!important;height:auto!important;
+ margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;align-self:start!important
+}
+html.wei-private-reading body main #secrets .secret.photo .showcase-gallery figure :is(button,img){
+ display:block!important;aspect-ratio:4/3!important;width:100%!important;height:auto!important;min-height:0!important;
+ margin:0!important;padding:0!important;border:0!important;line-height:0!important;object-fit:cover!important;background:transparent!important
+}
+html.wei-private-reading body main #secrets .secret.photo .showcase-gallery figure figcaption{margin:0!important;bottom:7px!important}
+@media(max-width:760px){
+ html body main>section.review-contact-v3{grid-template-columns:minmax(0,1fr);gap:26px}
+ .review-contact-v3 .review-contact-portrait{width:min(100%,355px)}
+ body:has(.review-home-slot) #profile .profile-visual .profile-proof-one{
+  inset: auto auto 33% 5%!important;transform:none!important
+ }
+ html.wei-private-reading body main>.hero>.review-branch-proof{margin:-30px 13px 0!important}
+}
+
+html body main :is(#packaging,#secrets) .review-compare>figure{
+ padding:0!important;margin:0!important;background:transparent!important;
+}
+html body main .review-contact-v3 .review-contact-portrait{width:min(100%,355px);box-sizing:border-box}
+
+/* Opening portrait and the carousel's landscape image meet in one frame. */
+.wei-sale-flight{position:absolute;overflow:hidden;border-radius:12px;background:#263f50}
+.wei-sale-dock .wei-sale-flight img{inset:0;width:100%;height:100%;border-radius:0;object-fit:contain}
+.wei-sale-dock .wei-sale-flight .wei-sale-arrival{object-fit:cover}
+html body.wei-owner-page .journey-showing figcaption strong{color:#ffde70!important}
+html body.wei-owner-page main #packaging article.wei-case-story{
+ padding:0!important;overflow:hidden;background:#eff5f9!important;box-shadow:none!important;border:0!important
+}
+html body.wei-owner-page main #packaging article.wei-case-story>header{
+ padding:10px 9px 8px!important;margin:0!important;background:#eff5f9!important
+}
+html body.wei-owner-page main #packaging article.wei-case-story :is(header,.review-compare,figcaption){
+ background:#eff5f9!important;border-color:transparent!important;box-shadow:none!important
+}
+html body.wei-owner-page main #packaging article.wei-case-story .review-compare{margin:0!important;border-radius:0!important}
+html body.wei-owner-page main #packaging article.wei-case-story .review-compare img{object-fit:cover!important}
+.review-contact-v3 .review-person-role{
+ justify-self:stretch;box-sizing:border-box;width:100%;border-top:1px solid #7793a9;padding-top:12px;margin-top:7px!important
+}
+@media(max-width:760px){
+ body:has(.review-home-slot) #profile .profile-visual .profile-proof-one{
+  inset:3% auto auto -4px!important;transform:none!important
+ }
+ html body.wei-owner-page main #packaging article.wei-case-story .review-compare>figure img{aspect-ratio:4/4.35!important}
+}
+
+html.wei-private-reading body main>.hero>.review-private-bridge{
+ display:block!important;grid-column:1/-1;order:9;align-self:end;position:static!important;
+ max-width:860px;width:100%;margin:12px auto 0!important;padding:6px 0 0!important;
+ background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;
+ transform:none!important;text-align:center!important
+}
+html.wei-private-reading body main>.hero>.review-private-bridge p{
+ margin:0 auto!important;max-width:100%;font-size:clamp(.91rem,4.3vw,1.22rem);line-height:1.65;
+ color:#edf5fb!important;text-align:center!important;white-space:normal!important;text-wrap:balance
+}
+html.wei-private-reading body main>.hero>.review-private-bridge strong{
+ color:#ffe1a0!important;-webkit-text-fill-color:#ffe1a0!important;
+ background:none!important;font-weight:850;white-space:nowrap
+}
+@media(max-width:760px){
+ html.wei-private-reading body main>.hero>.review-branch-proof{margin:-102px 16px 0!important}
+ html.wei-private-reading body main>.hero>.review-milestones{margin:-6px 16px 0!important}
+ html.wei-private-reading body main>.hero .visual .proof.p1{left:9%!important;top:21px!important}
+ html.wei-private-reading body main>.hero .visual .proof.p2{right:9%!important;top:21px!important}
+}
+
+/* Full-strategy case cards share the same photo height and information rows. */
+html.wei-private-reading body main #records .matched-cases article{
+ display:flex!important;flex-direction:column;align-items:stretch
+}
+html.wei-private-reading body main #records .matched-cases article .review-record-photo{
+ display:block!important;width:100%!important;height:auto!important;aspect-ratio:4/3!important;
+ object-fit:contain!important;object-position:center center!important;background:#20394d!important
+}
+html.wei-private-reading body main #records .matched-cases article>.review-matched-content{flex:1;min-width:0}
+html.wei-private-reading body main #records .matched-cases .review-matched-identity h3{
+ font-size:clamp(1.05rem,4.65vw,1.26rem);white-space:nowrap
+}
+html.wei-private-reading body main #secrets .secret:first-of-type{
+ padding-inline:0!important;overflow:hidden
+}
+html.wei-private-reading body main #secrets .secret:first-of-type .secret-heading{padding-inline:12px}
+html.wei-private-reading body main #secrets .secret:first-of-type .review-compare{
+ margin-inline:auto!important;width:100%!important;max-width:none!important;
+ border:0!important;padding:0!important;gap:3px!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;justify-content:center!important
+}
+html.wei-private-reading body main #secrets .secret:first-of-type .review-compare>figure .before-zoom{
+ display:block!important;width:100%!important;max-width:none!important;margin:0 auto!important;height:auto!important;
+ aspect-ratio:4/4.35;overflow:hidden;padding:0!important;border:0!important;line-height:0!important;background:transparent!important
+}
+html.wei-private-reading body main #secrets .secret:first-of-type .review-compare>figure .before-zoom img{
+ display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+ margin:0!important;object-fit:cover!important;object-position:50% 50%!important
+}
+html.wei-private-reading body main #secrets .secret.photo .showcase-gallery figure figcaption{
+ inset:auto auto 10px 10px!important;padding:5px 9px 5px 11px!important;border-radius:3px!important;
+ border:1px solid #eed69b78!important;border-left:2px solid #e6c779!important;
+ box-shadow:0 2px 12px #030a1159!important;background:linear-gradient(110deg,#102132f2,#14283cd9)!important;
+ font-size:clamp(.82rem,3.75vw,1rem)!important;font-weight:720;letter-spacing:.08em
+}
+html.wei-private-reading body main>#feedback .feedbackimg{
+ background:transparent!important;background-image:none!important;border:0!important;
+ box-shadow:none!important;padding:0!important;border-radius:0!important
+}
+html.wei-private-reading body main>#feedback .feedbackimg .feedback-board{
+ background:transparent!important;border:0!important;box-shadow:none!important
+}
+
+/* Align public/private contact even when the legacy sheets are different. */
+html body.wei-owner-page main>section#contact.review-contact-v3,
+html.wei-private-reading body main>section#contact.review-contact-v3{
+ background:#162f43!important;background-image:none!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important
+}
+html body main>section#contact.review-contact-v3 .review-contact-link{width:min(100%,315px);box-sizing:border-box}
+html body main>section#contact.review-contact-v3 .review-contact-person{width:min(100%,355px);justify-self:center}
+@media(max-width:760px){
+ html body.wei-owner-page main>section#contact.review-contact-v3,
+ html.wei-private-reading body main>section#contact.review-contact-v3{
+  width:100%!important;max-width:none!important;grid-template-columns:minmax(0,1fr)!important;
+  padding:32px 18px 35px!important;gap:26px!important
+ }
+}
+@media(max-width:365px){
+ html body main>section#contact.review-contact-v3 .review-contact-detail{min-block-size:8.75em}
+}
+
+/* One continuous surface throughout the buyer route. */
+html:has(main.buyer-page),html body:has(main.buyer-page),html body main.buyer-page,
+html body main.buyer-page :is(.buyer-intro,.buyer-journey,.buyer-bottom,.review-buyer-advisor),
+html body:has(main.buyer-page)>.site-footer{
+ background:#162f43!important;background-image:none!important;color:#eef5fa!important
+}
+html body main.buyer-page :is(.buyer-intro,.buyer-journey,.buyer-bottom,.review-buyer-advisor),
+html body:has(main.buyer-page)>.site-footer{border:0!important;box-shadow:none!important}
+html body main.buyer-page .buyer-step{
+ background:transparent!important;border:0!important;border-top:1px solid #557488!important;border-radius:0!important;box-shadow:none!important
+}
+html body main.buyer-page :is(.buyer-intro,.buyer-journey,.buyer-bottom) :is(h1,h2,h3,p){
+ color:#eef5fa!important;-webkit-text-fill-color:#eef5fa!important
+}
+html body main.buyer-page :is(.buyer-intro,.buyer-journey,.buyer-bottom) :is(h1,h2,h3,p) span{
+ color:inherit!important;-webkit-text-fill-color:currentColor!important
+}
+html body main.buyer-page :is(.section-kicker,.section-heading>span,.step-number){
+ color:#ffe1a5!important;-webkit-text-fill-color:#ffe1a5!important
+}
+html body main.buyer-page>section.review-buyer-advisor{
+ grid-template-columns:minmax(0,1fr)!important;justify-items:center
+}
+html body:has(main.buyer-page)>.site-footer{justify-content:center}
+html body:has(main.buyer-page)>.site-footer a{color:#eef5fa!important}
+html body main.buyer-page>section#steps.buyer-journey{
+ background:#162f43!important;background-image:none!important
+}
+html body main.buyer-page>section.review-buyer-advisor .review-contact-person{
+ width:min(100%,355px);justify-self:center
+}
+
+/* Keep the public case introduction compact on mobile, without changing its photos or copy. */
+html body.wei-owner-page .journey-showing figcaption strong{
+ color:#ffdf47!important;-webkit-text-fill-color:#ffdf47!important;font-size:clamp(1.45rem,6.5vw,1.95rem);
+ font-weight:900;text-shadow:0 0 9px #f8c55f77;margin-block:4px 1px;
+}
+@media(max-width:760px){
+ html body.wei-owner-page main #packaging{padding-block-start:34px!important}
+ html body.wei-owner-page main #packaging .packaging-heading{margin-block-end:10px!important}
+ html body.wei-owner-page main #packaging article.wei-case-story>header{padding-block:5px 4px!important}
+}
+
+/* Keep the comparison captions aligned while leaving the case header compact. */
+@media(max-width:760px){
+ html body.wei-owner-page main #packaging article.wei-case-story .review-compare figcaption{
+  box-sizing:border-box;min-block-size:3.75rem;
+  display:flex;flex-direction:column;justify-content:center;margin:0!important;
+ }
+ html body.wei-owner-page main #packaging article.wei-case-story .review-compare>figure{
+  display:grid;grid-template-rows:auto 1fr;row-gap:0
+ }
+ html body.wei-owner-page main #packaging article.wei-case-story .review-compare img{
+  object-position:center center!important
+ }
+}
+@media(max-width:760px){
+ html body.wei-owner-page main #packaging article.wei-case-story .review-compare>figure .image-wrap{
+  height:auto!important;max-height:none!important;aspect-ratio:4/4.35!important
+ }
+ html body.wei-owner-page main #packaging article.wei-case-story .review-compare>figure .image-wrap img{
+  height:100%!important;max-height:none!important;width:100%!important
+ }
+}
+
+/* Use the same identity and tap-to-call treatment on both owner views. */
+.review-contact-v3 .review-person-identity{
+ display:grid;justify-items:center;gap:4px;padding-block-start:6px
+}
+.review-contact-v3 .review-person-identity .review-person-role{
+ width:auto;border:0;padding:0;margin:0!important
+}
+.review-contact-v3 .review-person-tel{gap:7px}
+.review-contact-v3 .review-person-tel svg{color:#ffe1a5}
+.review-contact-v3 .review-phone-number{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Keep the browser canvas and safe-area edge the same color as the page end. */
+html:has(body.wei-owner-page),html.wei-private-reading:has(.review-contact-v3),
+html:has(body.wei-owner-page) body,html.wei-private-reading:has(.review-contact-v3) body{
+ background:#162f43!important
+}
+html body.wei-owner-page>.site-footer,html.wei-private-reading body main>footer{
+ background:#162f43!important;background-image:none!important;
+ border-bottom:0!important;margin-block-end:0!important
+}
+@media(max-width:760px){
+ html body.wei-owner-page>.site-footer,html.wei-private-reading body main>footer{
+  padding-bottom:max(16px,env(safe-area-inset-bottom))!important
+ }
+}
+
+/* The after-claim feedback rail uses the same card spacing as the public owner page. */
+html.wei-private-reading body main>#feedback .feedback-board{
+ gap:14px!important;align-items:start;justify-content:start!important
+}
+html.wei-private-reading body main>#feedback .feedback-board>article{margin:0!important}
+@media(max-width:760px){
+ html.wei-private-reading body main>#feedback{
+  padding-inline:clamp(12px,4.6vw,18px)!important
+ }
+ html.wei-private-reading body main>#feedback .feedback-board{
+  display:flex!important;width:calc(100% - 8px)!important;margin-inline:0 8px!important;
+  padding:4px 4px 18px 0!important;overflow-x:auto!important;scroll-snap-type:x mandatory;scrollbar-width:none
+ }
+ html.wei-private-reading body main>#feedback .feedback-board>article{
+  box-sizing:border-box;width:86%!important;max-width:86%!important;flex:0 0 86%!important;scroll-snap-align:start
+ }
+}
+
+/* Match the footer signature divider to the page width, not the signature width. */
+html body.wei-owner-page>.site-footer,
+html.wei-private-reading body main>footer{border-top:1px solid #7793a9!important}
+html body.wei-owner-page>.site-footer>p,
+html.wei-private-reading body main>footer>p{border-top:0!important}
+html body.wei-owner-page main #packaging article.wei-case-story>header :is(h3,p){
+ color:#18374a!important;-webkit-text-fill-color:#18374a!important
+}
+@media(max-width:760px){
+ html body.wei-owner-page main #packaging article.wei-case-story>header{
+  display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;
+  gap:1px 7px;min-block-size:0;padding:6px 8px!important
+ }
+ html body.wei-owner-page main #packaging article.wei-case-story>header .wei-case-kicker{
+  margin:0;white-space:nowrap;font-size:.71rem;line-height:1.35;letter-spacing:.02em
+ }
+ html body.wei-owner-page main #packaging article.wei-case-story>header h3{
+  margin:0;white-space:nowrap;font-size:clamp(.92rem,4vw,1.08rem);line-height:1.35;letter-spacing:0
+ }
+}
+
+/* Readable swipe guidance on both dark feedback sections. */
+html body main #feedback .swipe-hint{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;
+ font-weight:700
+}
+
+/* The buyer keeps a centered reading column; the social buttons float on top. */
+html body:has(main.buyer-page)>.site-footer{
+ border-top:1px solid #7793a9!important;margin:0!important
+}
+html body main.buyer-page>.buyer-bottom{padding-block-end:14px!important}
+html body main.buyer-page>section.review-buyer-advisor{
+ padding-block-start:8px!important;margin:0!important
+}
+@media(max-width:760px){
+ html body main.buyer-page,
+ html body main.buyer-page>:is(.buyer-intro,.buyer-journey,.buyer-bottom,.review-buyer-advisor){
+  width:100%!important;max-width:none!important;margin-inline:auto!important;
+  padding-inline:18px!important;box-sizing:border-box
+ }
+ html body main.buyer-page .buyer-step{
+  width:100%!important;max-width:none!important;margin-inline:auto!important;
+  text-align:center;padding-inline:0!important;box-sizing:border-box
+ }
+ html body main.buyer-page .step-copy p{white-space:normal!important}
+ html body main.buyer-page :is(.phone-shot,.selector-shot){margin-inline:auto!important}
+ html body main.buyer-page>.review-buyer-advisor .review-contact-person{
+  padding-top:20px!important
+ }
+ html body:has(main.buyer-page)>.site-footer{
+  padding-bottom:max(16px,env(safe-area-inset-bottom))!important
+ }
+}
+@media(max-width:760px){
+ html body main.buyer-page .wei-section-enter-v9{
+  animation:none!important;transform:none!important;opacity:1!important
+ }
+}

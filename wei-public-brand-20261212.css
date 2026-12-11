@@ -1,0 +1,484 @@
+:root{--paper:#f6f4ed;--paper-deep:#e8e4d8;--white:#fffefa;--ink:#172f40;--text:#253b49;--muted:#50636d;--teal:#245468;--teal-dark:#163b50;--teal-soft:#e1edf0;--gold:#ad8248;--gold-soft:#f1e5cd;--red:#a63e32;--line:rgba(23,47,64,.19);--shadow:0 18px 48px rgba(23,47,64,.12)}
+body{color:var(--text)}
+.site-header{background:#fffef9f4!important;border-color:#172f4020!important}
+.site-header a,.site-header .brand{color:#172f40!important}
+.profile-section,.owner-hero,.buyer-intro,.hero{background:radial-gradient(ellipse at 84% 43%,#344e5e 0%,#192f40 60%,#142a3b 100%)!important;color:#faf6ee!important}
+.profile-section .profile-copy,.owner-hero .hero-copy,.buyer-intro,.hero .hero-copy{color:#faf6ee!important}
+.profile-copy h1,.profile-copy h1 small,.profile-copy h1 strong,.profile-copy .section-kicker,.profile-copy .profile-story,.profile-copy .profile-result,.profile-copy .profile-story strong,.profile-copy .profile-story b,.profile-copy .profile-result strong,.hero h1,.hero h1 small,.hero h1 b,.hero-subtitle,.hero-subtitle strong,.hero-lead,.buyer-intro h1,.buyer-intro h1 span,.buyer-intro p,.buyer-intro .section-kicker,.owner-hero h1,.owner-hero h1 span,.owner-hero .section-kicker,.hero .plain-link{color:#faf6ee!important}
+.profile-copy h1 small,.hero h1 small,.wei-intro-date{color:#ecd099!important}
+.profile-copy p strong,.profile-copy .profile-story b,.hero-subtitle strong{background:none!important}
+.profile-copy .wei-first-choice{margin:20px 0}.wei-first-choice .choice-grid{margin:0;gap:9px}.wei-first-choice .choice-card{min-height:0;padding:13px 16px;box-shadow:none;border:1px solid #bbc6cb80;color:#172f40!important;background:#faf6ee!important}.wei-first-choice .choice-card span,.wei-first-choice .choice-card b{color:#304e60!important}.wei-first-choice .owner-entry{background:#ecd39f!important}.wei-first-choice .choice-card:hover{filter:brightness(1.06)}.wei-first-choice .choice-card strong{font-size:clamp(18px,2.6vw,28px)!important}.wei-first-choice .choice-card span{font-size:.9rem!important}
+.profile-photo,.hero .portrait{border-color:#ba9b6f!important}.profile-story{margin-top:14px}
+.section-soft,.buyer-journey,.contact-section,.pad.strategy,.pad.profile{background:#f1f1ea!important}
+.section-heading h2,.buyer-step h3,.contact-copy h2,.case h3{color:#172f40!important}
+.primary-button,.contact-button,.buyer-step .primary-button{background:#086546!important;color:#fff!important}
+.owner-hero .plain-link,.hero-actions .plain-link{color:#faf6ee!important}
+.wei-intro{animation:wei-reveal .67s cubic-bezier(.2,.67,.3,1) both}
+.wei-intro-date,.profile-copy .profile-story{animation:wei-reveal .72s .13s cubic-bezier(.2,.67,.3,1) both}
+.profile-visual,.hero .portrait{animation:wei-reveal .8s .1s ease-out both}
+.wei-intro-date{font-size:1rem;margin:.5rem 0 1.35rem;font-weight:750}
+@keyframes wei-reveal{from{opacity:.50;transform:translateY(12px)} to{opacity:1;transform:translateY(0)}}
+.line-float,.floating-line,.line-floating,.floating-line-button{display:none!important}
+.wei-contact-dock{position:fixed;z-index:40;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:7px;flex-direction:column}.wei-contact-dock a{font:750 .86rem/1.18 system-ui,sans-serif;text-decoration:none;display:inline-flex;min-height:44px;align-items:center;gap:9px;padding:8px 13px;background:#fffefa;color:#162e41;border:1px solid #d2d8d7;border-radius:10px;box-shadow:0 3px 13px #122d4124;white-space:nowrap}.wei-contact-dock a span{font:bold 1.22rem/1 system-ui,sans-serif;display:grid;place-content:center;min-width:16px}.wei-contact-dock .wei-ln{background:#086546;color:#fff;border-color:#086546}.wei-contact-dock a:hover{transform:translateY(-2px)}.wei-contact-dock a:focus-visible,.wei-controls button:focus-visible{outline:3px solid #b48742;outline-offset:3px}
+.wei-cases{background:#f4f1e7}.wei-cases .section-heading{margin-bottom:23px}.wei-carousel{max-width:760px;margin:auto;background:#fffefa;border:1px solid #d8dfdb;border-radius:18px;overflow:hidden}.wei-slide{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.72fr);margin:0;align-items:center;animation:wei-reveal .38s ease-out}.wei-slide[hidden]{display:none}.wei-slide img{width:100%;height:auto;aspect-ratio:680/385;object-fit:cover}.wei-slide figcaption{padding:18px clamp(10px,3vw,32px);display:grid;gap:6px}.wei-slide figcaption span{color:#795423;font-weight:800;letter-spacing:.1em}.wei-slide strong{font:800 clamp(21px,3.7vw,32px)/1.2 "Noto Serif TC",serif;color:#172f40}.wei-controls{padding:8px 15px;display:flex;gap:8px;align-items:center;justify-content:center}.wei-controls button{background:#fffefa;color:#172f40;border:1px solid #c3cdd0;border-radius:7px;min-height:42px;min-width:44px;padding:5px 11px;font-weight:750;cursor:pointer}.wei-controls button[data-pause]{margin-left:10px}.wei-count{min-width:46px;text-align:center;font-weight:700;color:#50636d}
+@media(max-width:760px){.wei-contact-dock{gap:5px;right:max(9px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}.wei-contact-dock a{font-size:.76rem;padding:7px 10px;min-height:44px}.wei-contact-dock .wei-fb b{font-size:0}.wei-contact-dock .wei-fb b:after{content:"FB";font-size:.76rem}.wei-first-choice .choice-grid{display:grid;grid-template-columns:1fr 1fr}.wei-first-choice .choice-card{padding:9px}.wei-first-choice .choice-card b{display:none}.wei-first-choice .choice-card span{font-size:.82rem!important}.wei-slide{grid-template-columns:1fr}.wei-slide figcaption{padding:13px 16px;display:flex;gap:9px;align-items:center}.wei-slide img{aspect-ratio:1.78}.wei-slide strong{font-size:22px}.wei-intro-date{font-size:.90rem}.site-footer,.simple-footer{padding-bottom:85px!important}}
+@media(prefers-reduced-motion:reduce){.wei-intro,.wei-intro-date,.profile-copy .profile-story,.profile-visual,.hero .portrait,.wei-slide{animation:none}.wei-contact-dock a:hover{transform:none}}
+.hero .proof span,.hero .proof strong{color:#243e50!important}.hero .proof.p1 strong{color:#9b3227!important}
+.owner-hero .hero-copy p,.buyer-intro h1,.buyer-intro h1 >span{color:#faf6ee!important}
+@media(max-width:760px){.hero .hero-copy{order:-1!important}.hero .hero-visual{order:1!important}.wei-contact-dock{flex-direction:row;align-items:center;gap:5px}.wei-contact-dock a{min-width:50px}.wei-contact-dock a span{min-width:12px;font-size:1.06rem}.wei-contact-dock a b{font-size:.78rem}.wei-contact-dock .wei-fb b{font-size:0}.site-footer,.simple-footer{padding-bottom:90px!important}}
+.hero .primary{background:#086546!important;color:#fff!important}
+@media(max-width:760px){.hero .visual{order:1!important}.hero .hero-copy h1 small{text-align:left;margin-left:0}.hero .hero-copy h1{text-align:left}.hero .hero-copy h1>span{justify-content:flex-start}}
+/* Brand launch, accessible case wall and contact rail */
+.profile-section .profile-proof span,.hero .proof span{color:#2b4557!important;opacity:1!important;-webkit-text-fill-color:#2b4557!important}
+.profile-section .profile-proof strong,.hero .proof strong{color:#172f40!important;opacity:1!important}
+.owner-hero .hero-lead,.owner-hero .hero-lead span{color:#f8f4ec!important;opacity:1!important;visibility:visible!important;-webkit-text-fill-color:#f8f4ec!important}
+.profile-copy .wei-intro,.hero-copy .wei-intro{animation:none;position:relative;width:fit-content;max-width:100%}
+.profile-copy .wei-intro>small,.hero-copy .wei-intro>small{animation:wei-name-intro 1s .06s cubic-bezier(.2,.74,.23,1) both}
+.profile-copy .wei-intro>strong,.hero-copy .wei-intro>span{animation:wei-name-intro 1.22s .25s cubic-bezier(.2,.74,.23,1) both}
+.profile-copy .wei-intro:after,.hero-copy .wei-intro:after{content:"";display:block;width:min(92px,45vw);height:3px;background:#e5bc75;margin-top:12px;transform-origin:left;animation:wei-ink 1.18s .42s ease-out both;border-radius:3px}
+.profile-copy .profile-story,.wei-intro-date{animation:wei-name-intro 1.15s .45s cubic-bezier(.2,.74,.23,1) both}
+@keyframes wei-name-intro{0%{opacity:.12;transform:translate(20px,16px);clip-path:inset(0 100% 0 0)}64%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:1;transform:translate(0,0);clip-path:inset(0 0 0 0)}}
+@keyframes wei-ink{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.wei-icon-dock{align-items:center;right:max(13px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));gap:8px}
+.wei-icon-dock a{width:44px;min-width:44px;height:44px;min-height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;box-shadow:0 2px 11px #0b1d352c;position:relative}
+.wei-icon-dock a svg{width:23px;height:23px;display:block}
+.wei-icon-dock .wei-ig{background:radial-gradient(circle at 24% 100%,#ffd376 8%,#f77737 29%,#d62976 60%,#833ab4 83%,#4f5bd5)}
+.wei-icon-dock .wei-fb{background:#0866ff}
+.wei-icon-dock .wei-ln{background:#06c755;margin-bottom:18px}
+.wei-icon-dock .wei-ln b{position:absolute;top:46px;left:50%;transform:translateX(-50%);display:block;color:#172f40;background:#fffefa;font:800 11px/1.25 system-ui,sans-serif;border-radius:5px;padding:2px 3px;white-space:nowrap}
+.wei-filmrail{overflow:hidden;max-width:1180px;margin:auto;outline-offset:5px;}
+.wei-filmtrack{width:max-content;display:flex;animation:wei-film-left 49s linear infinite;will-change:transform}
+.wei-filmgroup{display:flex;gap:15px;padding-right:15px}
+.wei-film-card{width:clamp(190px,29vw,280px);flex:none;margin:0;background:#fffefa;border:1px solid #d2dbd7;border-radius:12px;overflow:hidden}
+.wei-film-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 43%}
+.wei-film-card figcaption{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#172f40}
+.wei-film-card figcaption span{font-size:.88rem;color:#82551f;font-weight:800;white-space:nowrap}
+.wei-film-card figcaption strong{font-size:1.05rem}
+.wei-filmrail:hover .wei-filmtrack,.wei-filmrail:focus .wei-filmtrack{animation-play-state:paused}
+@keyframes wei-film-left{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.wei-compare{width:min(840px,100%);margin:0 auto 25px}
+.wei-compare-stage{position:relative;aspect-ratio:1.6;isolation:isolate;overflow:hidden;background:#304653;border-radius:12px;--split:50%}
+.wei-compare-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.wei-compare-after{clip-path:inset(0 0 0 var(--split))}
+.wei-compare-tag{position:absolute;top:10px;left:10px;background:#142d40e8;border-radius:6px;padding:4px 9px;color:white;font-size:.88rem;font-weight:750}
+.wei-compare-tag.is-right{left:auto;right:10px}
+.wei-compare-line{position:absolute;left:var(--split);width:3px;top:0;bottom:0;background:#fff;box-shadow:0 0 2px #152837}
+.wei-compare-line span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fffefa;color:#172f40;border-radius:99px;display:grid;place-content:center;width:44px;height:44px;font-weight:900;font-size:1.2rem;white-space:nowrap}
+.wei-compare-stage input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.wei-compare-stage:focus-within{outline:3px solid #ad8248;outline-offset:4px}
+.wei-compare p{color:#465b67;text-align:center;font-size:.93rem;margin:.7rem 0 0}
+.wei-compare-fallback{display:none!important}
+@media(max-width:760px){.wei-icon-dock{flex-direction:row;align-items:flex-start;right:max(9px,env(safe-area-inset-right));bottom:max(9px,env(safe-area-inset-bottom));gap:6px}.wei-icon-dock a{width:42px;min-width:42px;height:42px;min-height:42px}.wei-icon-dock a svg{width:21px;height:21px}.wei-icon-dock .wei-ln b{top:43px}.wei-compare-stage{aspect-ratio:1.35}}
+@media(prefers-reduced-motion:reduce){.profile-copy .wei-intro>small,.hero-copy .wei-intro>small,.profile-copy .wei-intro>strong,.hero-copy .wei-intro>span,.profile-copy .wei-intro:after,.hero-copy .wei-intro:after,.profile-copy .profile-story,.wei-intro-date,.wei-filmtrack{animation:none!important}.wei-filmrail{overflow-x:auto}.wei-filmgroup[aria-hidden=true]{display:none}}
+.profile-copy .profile-story b,.profile-copy .profile-story strong.inverse-win{color:#ff8f83!important;-webkit-text-fill-color:#ff8f83!important}
+/* One palette across the portrait, its cards and the hero chrome. */
+.profile-section .profile-photo,.hero .portrait{
+ background:radial-gradient(ellipse at 46% 52%,#62727d 0%,#3f5362 47%,#263e50 88%)!important;
+ border:1px solid #b29977!important;box-shadow:0 23px 60px #08182463!important;
+}
+.profile-section .profile-photo:before{border-color:#bca27d!important;opacity:.72}
+.profile-section .profile-photo:after{background:#cbbb9c!important}
+.profile-section .profile-proof,.hero .proof{background:#fbf8ee!important;border-color:#c8b18f!important;box-shadow:0 12px 25px #101f3442!important}
+.profile-section .profile-proof span,.hero .proof span{color:#2b4557!important}
+.profile-section .profile-visual,.hero .visual{background:none!important}
+
+/* V4: one visual system from first entry through the aftercare contact. */
+:root{--wei-navy:#142c40;--wei-navy-2:#1e3c52;--wei-serif-warm:#fff9ee;--wei-paper:#f8f2e7;--wei-gold:#e8c687;--wei-ink:#1a3447;--wei-sub:#413f36}
+.site-header{background:var(--wei-navy)!important;border-color:#ffffff2e!important;color:var(--wei-serif-warm)!important}
+.site-header a,.site-header .brand,.site-header .brand>*{color:var(--wei-serif-warm)!important}
+.site-header .brand>span{color:var(--wei-gold)!important}
+.site-header .menu-button span{background:var(--wei-serif-warm)!important}
+.menu-panel{background:var(--wei-navy)!important;color:var(--wei-serif-warm)!important}.menu-panel a{color:var(--wei-serif-warm)!important}
+.site-header a:focus-visible,.menu-panel a:focus-visible{outline:2px solid var(--wei-gold);outline-offset:3px}
+.profile-section .profile-visual{height:auto!important;animation:none!important}
+.profile-section .profile-photo img,.profile-copy .wei-intro>small,.profile-copy .wei-intro>strong,.profile-copy .wei-intro:after,.profile-copy .profile-story{animation:none!important}
+.profile-section .profile-proof{position:static;min-width:0;padding:10px 6px;border-radius:10px}
+.profile-section .profile-proof strong{font-size:clamp(.87rem,2.2vw,1.25rem);white-space:nowrap}
+.profile-section .profile-proof span{font-size:clamp(.58rem,2.1vw,.74rem)}
+.wei-hero-proofrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+.wei-verified-proof strong{color:#8e392e!important}
+.wei-launch-pane{position:fixed;left:0;width:100%;z-index:22;pointer-events:none;overflow:hidden}
+.wei-launch-veil{position:absolute;inset:0;background:radial-gradient(ellipse at 68% 35%,#345367 0%,#1b3348 64%,#142c40 100%)}
+.wei-launch-word,.wei-launch-portrait{position:absolute;display:block;transform-origin:center;white-space:nowrap;margin:0;pointer-events:none}
+.wei-launch-portrait{mix-blend-mode:normal;z-index:1}
+.wei-launch-word{z-index:2}
+.wei-launching .wei-intro strong,.wei-launching .wei-intro small,.wei-launching .profile-photo img{visibility:hidden}
+.wei-cases{background:var(--wei-navy)!important;border-top:1px solid #e8c68757;padding-top:48px}
+.wei-cases .section-heading h2,.wei-cases .section-heading p{color:var(--wei-serif-warm)!important}
+.wei-cases .section-heading>span{color:var(--wei-gold)!important}
+.wei-cases .wei-film-card{border-color:#f5e8cc66;background:#263f50;color:var(--wei-serif-warm)}
+.wei-cases .wei-film-card figcaption{color:var(--wei-serif-warm);background:#263f50}
+.wei-filmcontrols{display:flex;justify-content:flex-end;max-width:1180px;margin:0 auto 12px}
+.wei-film-toggle{color:var(--wei-serif-warm);background:#243f53;border:1px solid #e8c687aa;border-radius:99px;padding:.35rem .8rem;font:inherit;font-size:.8rem}
+.wei-film-toggle[hidden]{display:none}
+.wei-film-paused .wei-filmtrack{animation-play-state:paused!important}
+.wei-owner-page .private-hero{max-width:none!important;background:radial-gradient(ellipse at 83% 42%,#354f61 0%,#213b51 55%,#142c40 100%)!important;color:var(--wei-serif-warm)!important;grid-template-columns:minmax(0,1fr) minmax(0,540px);padding-inline:max(38px,calc((100vw - 1204px)/2))}
+.wei-owner-page .private-hero h1,.wei-owner-page .private-hero .hero-lead,.wei-owner-page .private-hero .hero-lead span,.wei-owner-page .private-hero .plain-link{color:var(--wei-serif-warm)!important;-webkit-text-fill-color:var(--wei-serif-warm)!important;opacity:1!important;visibility:visible!important}
+.wei-owner-page .private-hero .section-kicker{color:var(--wei-gold)!important}
+.wei-owner-page .proof-one{min-width:max-content}
+.wei-owner-page .proof-one span{color:var(--wei-ink)!important}
+.wei-owner-page .proof-one strong{color:#8e392e!important}
+.wei-owner-page #records,.wei-owner-page #method,.buyer-page #steps{background:var(--wei-paper)!important}
+.wei-owner-page #packaging,.buyer-page .buyer-step{background:#fffaf0!important}
+.wei-owner-page #records .section-heading>span,.wei-owner-page #packaging .section-heading>span,.wei-owner-page #method .section-heading>span,.buyer-page .section-heading>span{color:#7a5524!important}
+.wei-record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1050px;margin:0 auto;gap:17px}
+.wei-record-grid .record-card{width:auto;min-width:0;min-height:0;background:#fffaf2!important;border:1px solid #b9a17b60!important;box-shadow:0 9px 23px #29241e12}
+.wei-record-grid .record-card>img{width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;display:block}
+.wei-record-grid .record-card h3{color:var(--wei-ink)!important}
+.wei-record-grid .record-card strong{color:#8e392e!important}
+.wei-record-caption{padding:0 3px}
+.wei-record-extra{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px}
+.wei-record-more{max-width:1050px;margin:20px auto 0}
+.wei-record-more summary{font-size:.94rem;font-weight:800;color:var(--wei-ink);cursor:pointer;background:#fffaf2;border:1px solid #b9a17b;padding:.65rem 1rem;border-radius:9px;width:max-content;max-width:100%}
+.wei-case-story{max-width:980px;margin:0 auto;background:#fffdf6;border:1px solid #c9b38b85;border-radius:19px;padding:clamp(14px,4vw,34px)}
+.wei-case-story>header{margin-bottom:18px}.wei-case-kicker{font-size:.83rem;color:#7a5524;margin:0;font-weight:800;letter-spacing:.07em}.wei-case-story h3{margin:.12rem 0;color:var(--wei-ink);font-size:clamp(1.15rem,3.2vw,1.6rem)}
+.wei-case-story .wei-paired-photos{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(7px,3vw,20px);margin:0}
+.wei-paired-photos figure{margin:0;min-width:0;background:#f3eade}
+.wei-paired-photos .image-wrap{display:block!important;width:100%!important;aspect-ratio:4/3;min-height:0;height:auto!important;overflow:hidden}
+.wei-paired-photos .image-wrap>img{width:100%;height:100%;object-fit:contain!important;display:block;background:#eae0cf}
+.wei-paired-photos figcaption b{display:block;color:var(--wei-ink);font-size:clamp(.72rem,2.4vw,1rem);text-align:center}
+.wei-case-timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:20px 0 0;padding:0}
+.wei-case-timeline li{border:1px solid #d4bf9988;border-top:3px solid #966c3e;border-radius:10px;padding:11px;background:#fffaf1}
+.wei-case-timeline span,.wei-case-timeline strong,.wei-case-timeline p{display:block;margin:0;color:var(--wei-ink)}
+.wei-case-timeline span{color:#80572a;font-size:.77rem;font-weight:800;margin-bottom:3px}
+.wei-case-timeline p{color:var(--wei-sub);font-size:.86rem;margin-top:4px}
+.wei-owner-page #contact{margin:clamp(35px,7vw,85px) auto;background:var(--wei-navy)!important;border-radius:24px;width:min(1120px,calc(100% - 32px));padding:clamp(25px,5vw,54px);grid-template-columns:1.15fr minmax(0,.85fr);gap:30px}
+.wei-owner-page #contact .contact-copy>*{color:var(--wei-serif-warm)!important}
+.wei-owner-page #contact .contact-copy h2 span{color:var(--wei-serif-warm)!important}
+.wei-owner-page #contact .contact-copy .contact-subtitle{color:var(--wei-gold)!important}
+.wei-owner-page #contact .contact-card{background:#fff9ed!important;color:var(--wei-ink)!important}
+.buyer-page .buyer-bottom{background:var(--wei-navy)!important;color:var(--wei-serif-warm)!important}
+.buyer-page .buyer-bottom h2,.buyer-page .buyer-bottom p{color:var(--wei-serif-warm)!important}
+@media(max-width:900px){
+  .wei-owner-page .private-hero{padding-inline:22px}
+  .wei-owner-page #contact{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .profile-section .profile-photo{height:min(350px,95vw)}
+  .wei-owner-page .private-hero .hero-actions .primary-button{display:inline-flex!important;justify-self:center}
+  .wei-owner-page .private-hero{padding:40px 19px 42px!important}
+  .wei-record-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .wei-record-grid:not(.wei-record-extra) .record-card:first-child{grid-column:1/-1}
+  .wei-case-timeline{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.wei-launch-pane{display:none!important}.wei-launching .wei-intro strong,.wei-launching .wei-intro small,.wei-launching .profile-photo img{visibility:visible!important}}
+.wei-cases .wei-film-card figcaption span,.wei-cases .wei-film-card figcaption em,.wei-cases .wei-film-card figcaption strong{color:var(--wei-gold)!important}
+.wei-cases .wei-film-card figcaption b{color:var(--wei-serif-warm)!important}
+.profile-copy .wei-hero-proofrow{margin:13px 0 16px;max-width:510px}
+.profile-copy .wei-hero-proofrow .profile-proof{box-shadow:0 6px 15px #12233334!important}
+@media(max-width:900px){.profile-copy .wei-hero-proofrow{margin-inline:auto}}
+@media(max-width:650px){.profile-copy .wei-hero-proofrow{margin-inline:0}}
+
+/* Public-only mobile and placement refinements */
+:root{--wei-canvas:#e8eef2;--wei-mist:#f4f7fa;--wei-slate:#dce6ec;--wei-border:#a9becb}
+body{background:var(--wei-canvas)}
+.profile-copy .profile-story .wei-bio-phrase{display:inline;white-space:nowrap}
+.profile-section .profile-proof{position:absolute;min-width:145px;padding:12px 15px;border-radius:16px;background:#f5f8fb!important;border-color:#bdcbd3!important}
+.profile-section .profile-proof strong{font-size:23px}
+.profile-section .profile-proof span{font-size:12px}
+.profile-section .profile-proof-one strong{color:var(--red)!important;-webkit-text-fill-color:var(--red)}
+.wei-launching .profile-proof{visibility:hidden}
+.wei-cases .wei-film-card figcaption span{color:#ffe1a4!important;background:#3a4e5c;padding:2px 5px;border-radius:4px}
+.wei-cases .wei-film-card figcaption strong{color:#f5f9fd!important}
+.wei-owner-page #packaging,.buyer-page .buyer-step,.wei-owner-page #contact .contact-card,.wei-record-grid .record-card{background:var(--wei-mist)!important;border-color:var(--wei-border)!important}
+.section-soft,.buyer-journey,.contact-section,.pad.strategy,.pad.profile,.wei-owner-page .records-section{background:var(--wei-canvas)!important}
+.wei-owner-page #feedback,.simple-footer{background:var(--wei-slate)!important}
+.wei-case-story,.wei-record-more summary,.wei-case-timeline li,.wei-paired-photos figure,.wei-paired-photos .image-wrap>img{background:var(--wei-mist);border-color:var(--wei-border)}
+.wei-case-timeline li:last-child,.wei-record-grid .wei-case-featured{border:2px solid #55758a!important}
+.wei-case-timeline li:last-child strong,.wei-record-caption strong{color:#9b3227}
+.wei-record-extra{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wei-icon-dock .wei-ln{margin-bottom:0}
+.wei-icon-dock .wei-ln b{display:none!important}
+@media(max-width:760px){
+ .profile-section .profile-proof{min-width:122px;padding:10px 9px}
+ .profile-section .profile-proof strong{font-size:19px}
+ .profile-section .profile-proof span{font-size:11px}
+ .wei-icon-dock{flex-direction:column;gap:5px;right:max(4px,env(safe-area-inset-right));bottom:max(7px,env(safe-area-inset-bottom))}
+ .wei-icon-dock a{width:34px;min-width:34px;height:34px;min-height:34px}
+ .wei-icon-dock a svg{height:18px;width:18px}
+ main section.pad:not(.wei-cases){padding-right:max(44px,env(safe-area-inset-right))!important}
+ .wei-owner-page .private-hero{padding-right:max(44px,env(safe-area-inset-right))!important}
+ .wei-owner-page #contact{margin-right:44px;width:calc(100% - 60px);padding-right:20px}
+ .wei-case-story{padding:0;background:none;border:0}
+ .wei-case-story .wei-paired-photos{grid-template-columns:minmax(0,1fr);gap:16px}
+ .wei-paired-photos figure{padding:10px}
+ .wei-paired-photos figcaption b{font-size:16px}
+ .wei-record-extra{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:365px){.profile-section .profile-proof{min-width:103px;padding:8px 6px}.profile-section .profile-proof strong{font-size:17px}.profile-section .profile-proof span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.wei-launching .profile-proof{visibility:visible!important}}
+.profile-copy .profile-story .wei-bio-phrase{display:inline-block}
+.wei-owner-page #records,.wei-owner-page #method,.buyer-page #steps{background:var(--wei-canvas)!important}
+
+/* v6: harmonized public pages, mobile navigation, native carousel pause. */
+:root{--v6-mid:#3d596e;--v6-deep:#2f4b61;--v6-panel:#d4dfe7;--v6-surface:#e1e9ef;--v6-ink:#172f40}
+.wei-phrase{display:inline-block!important;white-space:nowrap}
+.wei-cases{background:linear-gradient(180deg,#253f53,#304e65)!important}
+.wei-owner-page #situations,.wei-owner-page #method,.buyer-page #steps{background:var(--v6-mid)!important}
+.wei-owner-page #records,.wei-owner-page #packaging,.wei-owner-page #feedback{background:var(--v6-deep)!important}
+.wei-owner-page :is(#situations,#records,#packaging,#method,#feedback) .section-heading>*,
+.buyer-page #steps .section-heading>*,
+.wei-owner-page :is(#records,#method) :is(.section-action,.swipe-hint),.wei-owner-page #feedback .swipe-hint{color:#f2f6f9!important}
+.wei-owner-page .section-action p,.wei-owner-page .section-action p span{color:#f2f6f9!important}
+.wei-owner-page :is(.situation-row,.method-row,.feedback-board) article,.wei-owner-page .wei-record-grid .record-card,.buyer-page .buyer-step{background:var(--v6-panel)!important;border-color:#91a8b8!important;color:var(--v6-ink)}
+.wei-owner-page .feedback-board article h3,.wei-owner-page .wei-record-caption h3{color:var(--v6-ink)!important}
+.wei-owner-page .wei-case-story,.wei-owner-page .wei-paired-photos figure,.wei-owner-page .wei-paired-photos .image-wrap>img{background:var(--v6-panel);border-color:#a4b8c6}
+.wei-owner-page .wei-case-story{padding:clamp(12px,3vw,28px)}
+.wei-owner-page .wei-case-kicker,.wei-comparison-note{color:#304d61}
+.wei-comparison-note{margin:14px 0 0;font-size:.91rem}
+.wei-owner-page .wei-paired-photos figcaption strong,.wei-record-caption strong{color:#8e2d24}
+.buyer-page :is(.step-number,.selector-shot,.phone-shot){border-color:#99aec0}
+.wei-filmrail{overflow-x:hidden}
+.wei-filmtrack{animation-delay:var(--wei-film-delay,0s)}
+.wei-filmrail:hover .wei-filmtrack,.wei-filmrail:focus .wei-filmtrack{animation-play-state:running}
+.wei-filmrail.wei-film-paused{overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.wei-filmrail.wei-film-paused .wei-filmtrack{animation:none!important;transform:none;will-change:auto}
+.wei-film-toggle{min-height:44px}
+.wei-nav-hint{display:none}
+.wei-record-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wei-record-caption p{font-size:clamp(.76rem,2.4vw,.98rem);white-space:nowrap}
+.wei-record-caption p strong{display:inline}
+@media(max-width:760px){
+ .wei-first-choice .choice-grid{grid-template-columns:minmax(0,1fr)}
+ .wei-first-choice .choice-card{min-height:50px;padding:10px 13px}
+ .wei-first-choice .choice-card b{display:block}
+ .wei-icon-dock{right:max(4px,env(safe-area-inset-right));gap:3px}
+ .wei-icon-dock a{width:44px;min-width:44px;height:44px;min-height:44px}
+ .wei-icon-dock a svg{height:22px;width:22px}
+ main section.pad:not(.wei-cases){padding-right:max(52px,env(safe-area-inset-right))!important}
+ .wei-owner-page .private-hero{padding-right:max(52px,env(safe-area-inset-right))!important}
+ .wei-owner-page #contact{margin-right:52px;width:calc(100% - 66px)}
+ body.wei-owner-page .site-header{display:grid;grid-template-columns:minmax(0,1fr);padding:5px 12px 4px;gap:1px;position:sticky;top:0;z-index:45}
+ body.wei-owner-page .site-header nav{display:flex!important;gap:3px;max-width:100%;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#8ba3b5 transparent;padding:0 23px 0 0;overscroll-behavior-inline:contain}
+ body.wei-owner-page .site-header nav a{flex:0 0 auto;white-space:nowrap;display:flex;align-items:center;min-height:44px;font-size:.91rem;padding:0 9px}
+ body.wei-owner-page .site-header nav a:focus-visible{outline-offset:-3px}
+ body.wei-owner-page .site-header .menu-button{display:none!important}
+ body.wei-owner-page .wei-nav-hint{position:absolute;right:9px;bottom:8px;display:grid;place-items:center;pointer-events:none;width:22px;height:38px;color:#e6eff7;font-size:1.3rem;background:linear-gradient(90deg,#142c4000,#142c40 38%)}
+ .wei-owner-page [id]{scroll-margin-top:115px}
+ .wei-record-grid,.wei-record-grid:not(.wei-record-extra){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wei-record-grid:not(.wei-record-extra) .record-card:first-child{grid-column:auto}
+ .wei-owner-page .wei-case-story{padding:0;border:0;background:transparent}
+ .wei-owner-page .wei-paired-photos figure{padding:8px}
+ .wei-owner-page .wei-paired-photos figcaption b{font-size:clamp(.85rem,3.6vw,1rem)}
+ .wei-comparison-note{color:#f2f6f9}
+ .wei-owner-page .wei-case-story>header :is(h3,p){color:#f2f6f9}
+}
+@media(prefers-reduced-motion:reduce){.wei-filmrail{overflow-x:auto}}
+@media(max-width:760px){
+ body.wei-owner-page .site-header{height:auto}
+ body.wei-owner-page .site-header nav{margin-left:0;grid-row:2}
+ body.wei-owner-page [id]{scroll-margin-top:115px}
+}
+.wei-paired-photos figcaption .wei-phrase{margin-top:2px}
+/* Restore contrast and avoid isolated ideographs in narrow mobile cards. */
+.wei-owner-page :is(#situations,#records,#packaging,#method,#feedback) .section-heading>span,
+.buyer-page #steps .section-heading>span{color:#e6eff6!important}
+.wei-owner-page :is(#situations,#records,#packaging,#method,#feedback) .section-heading p strong{color:inherit}
+.wei-owner-page #situations .swipe-hint{color:#e6eff6}
+.wei-owner-page .section-action{background:#243f54;border-color:#7895a9}
+.site-footer{background:#dce6ec}
+.wei-owner-page .wei-record-grid .record-card .wei-record-caption strong{font-size:1em;font-weight:900}
+@media(max-width:760px){
+ body.wei-owner-page{padding-top:0}
+ .wei-owner-page #situations .section-heading h2{white-space:normal}
+ .wei-owner-page #contact h2{font-size:clamp(1.55rem,7.6vw,2.7rem)}
+ .wei-owner-page #contact .contact-copy .contact-subtitle{font-size:clamp(1rem,4.5vw,1.4rem)}
+ .wei-owner-page .wei-record-grid .record-card{padding:7px 6px 15px}
+}
+@media(max-width:760px){
+ .wei-owner-page :is(.card-row,.feedback-board){margin-right:0!important;padding-right:0!important}
+ .wei-owner-page .wei-record-grid .record-card h3{margin-inline:0;font-size:clamp(.91rem,3.8vw,1.1rem)}
+ .wei-owner-page #contact .phone-button{white-space:nowrap;font-size:clamp(.8rem,4.7vw,1.2rem);padding-inline:10px}
+ .wei-cases .wei-filmrail{margin-right:32px}
+}
+.wei-owner-page .wei-record-grid .wei-nine-day .wei-record-caption strong{color:#bd1723}
+.wei-nine-day{position:relative}
+.wei-nine-day.wei-pulse-once::after{content:"";position:absolute;inset:1px;border:2px solid #cc3340;border-radius:inherit;pointer-events:none;opacity:0;animation:wei-nine-day 920ms ease-out 1}
+@keyframes wei-nine-day{0%,100%{opacity:0}34%{opacity:1}70%{opacity:.30}}
+@media(prefers-reduced-motion:reduce){.wei-nine-day.wei-pulse-once::after{animation:none}}
+
+/* Public v7: preserve the original hierarchy and limit motion to a single cue. */
+.wei-owner-page #records .wei-earned-num,.wei-owner-page #packaging .wei-earned-num,
+.profile-section .profile-proof-one .wei-earned-num{color:#bd1723!important;-webkit-text-fill-color:#bd1723!important;display:inline;font-size:1em}
+.profile-section .profile-proof-one .wei-home-fast{color:#172f40!important;-webkit-text-fill-color:#172f40!important;white-space:nowrap;font-size:clamp(.9rem,4vw,1.25rem)}
+.profile-copy .profile-result .wei-home-accomplishment{display:inline-block;white-space:nowrap;font-size:clamp(.83rem,3.75vw,1em)}
+.wei-owner-page #records .record-card .wei-record-caption strong,
+.wei-owner-page #packaging .wei-paired-photos figcaption strong{color:#243e50!important;-webkit-text-fill-color:#243e50!important}
+.wei-owner-page #records .record-row.wei-record-grid{max-width:1120px;margin-inline:auto;gap:17px}
+.wei-owner-page #records .record-card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+#wei-record-hint{display:none;color:#e6eff6!important}
+.wei-owner-page #contact{max-width:none;width:100%;margin:0;padding:clamp(38px,6.5vw,82px) max(28px,calc((100vw - 1110px)/2));border-radius:0;grid-template-columns:minmax(0,1fr) minmax(300px,430px);background:linear-gradient(155deg,#253f55,#182f44)!important;gap:clamp(28px,6vw,64px);box-shadow:none}
+.wei-owner-page #contact .contact-card{background:#294459!important;border:1px solid #7492a7;color:#eef5fa!important;box-shadow:none}
+.wei-owner-page #contact .contact-card :is(p,h3,b,span,small){color:#eff6fb!important}
+.wei-owner-page #contact .contact-card .phone-button{background:#386078!important;color:#fff}
+.wei-owner-page .site-footer{background:#192f44!important;border-color:#668299;color:#edf5fb!important}
+.wei-owner-page .site-footer a{color:#edf5fb!important}
+.wei-v7-proof{animation:wei-v7-proof .95s ease-out 1}
+@keyframes wei-v7-proof{0%,100%{outline:3px solid transparent;outline-offset:1px}38%{outline:3px solid #ed5159;outline-offset:3px}}
+.wei-v7-reveal{animation:wei-v7-reveal .55s cubic-bezier(.22,.61,.34,1) 1}
+@keyframes wei-v7-reveal{from{transform:translateX(-16px);opacity:.77}to{transform:translateX(0);opacity:1}}
+.wei-icon-dock{gap:12px}
+.wei-icon-dock a{width:51px;min-width:51px;height:51px;min-height:51px}
+.wei-icon-dock a svg{width:25px;height:25px}
+@media(max-width:900px){.wei-owner-page #contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ .wei-icon-dock{gap:11px}
+ .wei-icon-dock a{width:50px;min-width:50px;height:50px;min-height:50px}
+ .wei-icon-dock a svg{height:24px;width:24px}
+ main section.pad:not(.wei-cases){padding-right:max(58px,env(safe-area-inset-right))!important}
+ .wei-owner-page .private-hero{padding-right:max(58px,env(safe-area-inset-right))!important}
+ .wei-owner-page #contact{width:100%;margin:0;padding-left:19px;padding-right:max(58px,env(safe-area-inset-right))!important}
+ .wei-owner-page #contact .contact-card{max-width:435px;justify-self:center;width:100%}
+ body.wei-owner-page .site-header nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:0;padding:0;border-top:1px solid #ffffff1e}
+ body.wei-owner-page .site-header nav a{padding:0 3px;justify-content:center;font-size:clamp(.82rem,3.45vw,.94rem);min-height:44px}
+ body.wei-owner-page .site-header nav a:after{left:8px;right:8px}
+ body.wei-owner-page #top,body.wei-owner-page main section[id]{scroll-margin-top:138px}
+ .wei-owner-page #records .record-row.wei-record-grid{display:flex;gap:12px;margin:0;padding:4px 0 12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#91a7bb #2b465b}
+ .wei-owner-page #records .record-row .record-card{flex:0 0 84%;scroll-snap-align:start;padding:12px 12px 17px;min-width:0}
+ .wei-owner-page #records .record-row .record-card h3{font-size:clamp(1.05rem,4.75vw,1.31rem)}
+ .wei-owner-page #records .record-row .record-card p{font-size:.98rem}
+ #wei-record-hint{display:block;margin-top:3px}
+}
+@media(prefers-reduced-motion:reduce){.wei-v7-proof,.wei-v7-reveal{animation:none!important}}
+.profile-copy .wei-intro>small,.profile-copy .wei-intro>strong{white-space:nowrap;flex:none}
+@media(max-width:365px){
+ .profile-copy .wei-intro{gap:8px}
+ .profile-copy .wei-intro:after{width:33px;flex:none}
+}
+
+/* Consistent brand/home affordance and mobile navigation on all public pages. */
+.site-header .wei-home-brand{display:inline-flex;align-items:baseline;gap:9px;min-height:44px;padding:6px 0;white-space:nowrap;text-decoration:none}
+.site-header .wei-home-brand span{font-size:clamp(.85rem,3.85vw,1.1rem);letter-spacing:.035em}
+.site-header .wei-home-brand b{font-size:clamp(1.22rem,5vw,1.5rem)}
+.site-header .menu-button:focus-visible{outline:2px solid #ecd099;outline-offset:3px}
+@media(max-width:760px){
+ .site-header,body.wei-owner-page .site-header{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px;padding:0 13px;z-index:41;position:fixed;top:0}
+ body.wei-owner-page{padding-top:64px}
+ .site-header nav,body.wei-owner-page .site-header nav{display:none!important}
+ .site-header .menu-button,body.wei-owner-page .site-header .menu-button{display:flex!important;flex:0 0 46px;min-width:46px;min-height:46px;margin-left:auto}
+ body.wei-owner-page #top,body.wei-owner-page main section[id]{scroll-margin-top:76px}
+}
+
+/* V8: paint a true 24px SVG menu in iOS and flex layouts. */
+.site-header .menu-button svg{display:block;width:24px;height:24px;flex:none}
+.site-header .menu-button .wei-menu-cross,.site-header .menu-button[aria-expanded="true"] .wei-menu-bars{display:none}
+.site-header .menu-button[aria-expanded="true"] .wei-menu-cross{display:inline}
+.site-header .menu-button{align-items:center;justify-content:center}
+.profile-proof-one.wei-v7-proof,.wei-owner-page .proof-one.wei-v7-proof{animation:wei-v8-breathe 2.6s ease-in-out 2}
+@keyframes wei-v8-breathe{0%,100%{outline:2px solid #c62e3c22;outline-offset:1px}50%{outline:2px solid #c62e3c69;outline-offset:4px}}
+.wei-paired-photos figcaption .wei-caption-number{display:inline;margin:0;color:#bd1723;font-size:inherit;line-height:inherit;font-weight:900}
+.wei-owner-page #contact p.contact-detail .wei-phrase{display:inline!important;white-space:nowrap}
+.wei-icon-dock a{width:56px;min-width:56px;height:56px;min-height:56px}
+.wei-icon-dock a svg{width:27px;height:27px}
+@media(max-width:760px){
+ .wei-icon-dock{right:max(6px,env(safe-area-inset-right));gap:12px}
+ .wei-icon-dock a{width:55px;min-width:55px;height:55px;min-height:55px}
+ .wei-owner-page #contact p.contact-detail .wei-phrase{display:inline-block!important}
+ .wei-owner-page .wei-situation-line{display:inline;font-size:inherit}
+}
+@media(max-width:365px){
+ .wei-icon-dock{right:max(4px,env(safe-area-inset-right));gap:10px}
+ .wei-icon-dock a{width:54px;min-width:54px;height:54px;min-height:54px}
+ .wei-owner-page #contact p.contact-detail .wei-phrase{display:inline!important}
+}
+@media(prefers-reduced-motion:reduce){.profile-proof-one.wei-v7-proof,.wei-owner-page .proof-one.wei-v7-proof{animation:none!important}}
+@media(min-width:366px) and (max-width:760px){
+ .wei-owner-page #situations .situation-row>article:first-child{min-width:265px;padding-inline:15px}
+ .wei-owner-page #situations .situation-row>article:first-child .wei-situation-line{white-space:nowrap}
+}
+.site-header .menu-button svg{color:#fff!important}
+
+/* V8.1: place bare glyphs inside semantic phrase boundaries. */
+.wei-bio-mobile-break{display:none}
+.buyer-page .wei-buyer-phrase{display:inline-block!important;white-space:nowrap}
+.buyer-page .step-one .primary-button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.buyer-page .wei-buyer-cta-copy{min-width:0;text-align:center}
+.buyer-page .wei-buyer-cta-arrow{flex:none;align-self:center}
+@media(max-width:760px){
+ .wei-bio-mobile-break{display:initial}
+ .wei-owner-page #situations .situation-row,.wei-owner-page #method .method-row,.wei-owner-page #feedback .feedback-board{margin-inline:0 8px;width:calc(100% - 8px);padding-inline:0 4px}
+}
+@media(max-width:365px){
+ .buyer-page .buyer-intro h1{font-size:clamp(26px,10.15vw,35px)}
+ .buyer-page .buyer-journey .section-heading h2{font-size:clamp(21px,7.1vw,26px)}
+ .buyer-page .step-one .primary-button{padding-inline:10px}
+}
+
+/* V9 changes are confined to the two marked public mobile layouts. */
+.wei-v9-home-story,.wei-v9-mobile-copy{display:none!important}
+@media(max-width:760px){
+ .wei-v9-desktop-copy{display:none!important}
+ .wei-v9-mobile-copy,.profile-copy .wei-v9-home-story{display:block!important}
+ .profile-copy .wei-v9-home-story{width:100%;max-width:none;font-size:clamp(14px,3.85vw,16px);line-height:1.65}
+ .profile-copy .wei-v9-home-story>[data-v9-line]{display:block;white-space:nowrap}
+ .wei-owner-page .private-hero{padding-inline:max(14px,env(safe-area-inset-left),env(safe-area-inset-right))!important}
+ .wei-owner-page .wei-v9-owner-lead{font-size:clamp(14px,3.9vw,16px);white-space:nowrap}
+ .wei-owner-page #contact .wei-v9-contact-title{display:block;font-size:clamp(24px,7vw,35px);white-space:nowrap}
+ .wei-owner-page #contact p.contact-detail .wei-v9-contact-line{margin-top:0}
+ .wei-owner-page #contact .wei-v9-contact-line [data-v9-line]{display:inline;white-space:nowrap}
+ .wei-owner-page .packaging-heading.wei-v7-reveal{animation:none}
+ .wei-owner-page .wei-v9-enter{animation:wei-v9-enter .88s cubic-bezier(.24,.64,.24,1) 1 both!important}
+ .wei-owner-page #records .record-card.wei-v7-proof{animation:none}
+ .wei-owner-page #records .record-card[data-v9-active]{border-color:#f3b46e!important}
+ .wei-owner-page #records .record-card.wei-v9-snap{animation:wei-v9-snap .78s ease-out 1!important}
+}
+@media(max-width:350px){
+ .wei-owner-page .wei-v9-owner-lead{white-space:normal}
+ .profile-copy .wei-v9-home-story{font-size:14px}
+}
+@keyframes wei-v9-enter{from{transform:translateX(-13px);opacity:.68}to{transform:translateX(0);opacity:1}}
+@keyframes wei-v9-snap{0%,100%{box-shadow:none}40%{box-shadow:inset 0 0 0 3px #b82232}}
+@media(prefers-reduced-motion:reduce){
+ .wei-owner-page .wei-v9-enter,.wei-owner-page #records .record-card.wei-v9-snap{animation:none!important}
+}
+@media(max-width:760px){
+ .wei-owner-page .packaging-heading h2{font-size:clamp(19.5px,6.15vw,28px)}
+}
+@media(max-width:760px){
+ .profile-layout .profile-copy{width:100%;min-width:0}
+}
+
+/* V9.1: a slower border-only breath with user control; typography stays stable. */
+.profile-proof-one{isolation:isolate}
+.profile-proof-one::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:wei-breath-v9 5.8s ease-in-out infinite}
+.profile-proof-one.wei-v7-proof{animation:none!important}
+@keyframes wei-breath-v9{0%,100%{box-shadow:0 0 0 0 #c91d303d}50%{box-shadow:0 0 0 3px #c91d3078,0 0 14px #c91d304d}}
+.wei-v9-motion-paused .profile-proof-one::after{animation-play-state:paused}
+.wei-v9-motion-control{background:transparent;border:1px solid #8ba8be;border-radius:8px;color:#f5f9fd;font:600 .8rem/1.25 system-ui,sans-serif;min-height:44px;padding:10px 12px;cursor:pointer;white-space:nowrap}
+.wei-v9-motion-control:focus-visible{outline:3px solid #ffd69a;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.profile-proof-one::after{animation:none!important}.wei-v9-motion-control{display:none!important}}
+@media(max-width:760px){
+ .wei-owner-page #contact .contact-copy h2{margin:0 0 14px}
+ .wei-owner-page #contact .contact-subtitle{margin:0 0 18px}
+ .wei-owner-page #contact .contact-detail{margin-top:0;line-height:1.8}
+}
+
+/* One short entry for top-level headings only. No script means all content stays visible. */
+main .wei-section-enter-v9{animation:wei-main-heading-enter-v9 .88s cubic-bezier(.24,.64,.24,1) 1 both}
+@keyframes wei-main-heading-enter-v9{from{transform:translateX(-12px);opacity:.68}to{transform:translateX(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){main .wei-section-enter-v9{animation:none!important}}
+
+/* V9.2: exact verified duration has a slow text halo; sentence and text fill remain steady. */
+.wei-proof-glow{white-space:nowrap;animation:wei-proof-text-glow 5.8s ease-in-out infinite}
+@keyframes wei-proof-text-glow{0%,100%{text-shadow:0 0 0 #be162600}50%{text-shadow:0 0 8px #f85a6760}}
+.wei-v9-motion-paused .wei-proof-glow{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.wei-proof-glow{animation:none!important;text-shadow:none!important}}
+
+/* V9.4: text always has solid ink. Accents occupy separate decorative space. */
+.wei-owner-page .packaging-heading.wei-v7-reveal{animation:none!important}
+[data-v94-heading]{position:relative}
+[data-v94-heading="fade"].wei-v94-playing{animation:wei-title-soft-v94 1.34s ease-out 1 both}
+[data-v94-heading="edge"].wei-v94-playing{animation:wei-title-soft-v94 1.34s ease-in-out 1 both}
+.wei-owner-page .private-hero h1[data-v94-heading].wei-v94-playing{opacity:1!important}
+[data-v94-heading="gold"]::after,.wei-owner-page .private-hero h1[data-v94-heading]::after{
+ content:"";display:block;position:absolute;inset:auto auto -7px 50%;width:clamp(30px,19%,76px);height:2px;pointer-events:none;
+ border-radius:99px;background:#dcb777;opacity:0;transform:translateX(-50%);
+}
+[data-v94-heading="gold"].wei-v94-playing::after,.wei-owner-page .private-hero h1[data-v94-heading].wei-v94-playing::after{animation:wei-gold-accent-v94 1.4s ease-in-out 1 both}
+[data-v94-heading="edge"].wei-v94-playing{animation-timing-function:cubic-bezier(.3,.75,.2,1)}
+@keyframes wei-title-soft-v94{from{opacity:.91}to{opacity:1}}
+@keyframes wei-gold-accent-v94{0%,100%{opacity:0;transform:translateX(-50%) scaleX(.62)}47%{opacity:.8;transform:translateX(-50%) scaleX(1)}}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){
+ [data-v94-heading].wei-v94-playing,[data-v94-heading].wei-v94-playing::after{animation:none!important;opacity:1}
+ [data-v94-heading]::after{display:none!important}
+}

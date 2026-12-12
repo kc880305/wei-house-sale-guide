@@ -60,11 +60,34 @@
   }
 }
 </style>
+<style id="buyer-desktop-wide">
+.buyer-desktop-nav{display:none}
+@media(min-width:761px){
+  html body:has(main.buyer-page)>.site-header{
+    padding-inline:clamp(24px,3.8vw,80px);gap:clamp(12px,2vw,30px);
+  }
+  html body:has(main.buyer-page)>.site-header>nav{gap:clamp(2px,.55vw,9px);white-space:nowrap}
+  html body:has(main.buyer-page)>.site-header>nav>a{
+    font-size:clamp(15px,1.15vw,19px);padding-inline:clamp(5px,.7vw,12px)
+  }
+  html body:has(main.buyer-page)>.site-header>nav>a.buyer-desktop-nav{
+    display:inline-flex;font-size:clamp(16px,1.25vw,21px);align-items:center;min-height:44px
+  }
+  html body:has(main.buyer-page)>.site-header>nav>a[aria-current="page"]{color:#f1dba9}
+  html body main.buyer-page>section:is(#top.buyer-intro,#steps.buyer-journey){
+    width:min(calc(100% - 2 * clamp(47px,5.4vw,110px)),1560px);
+  }
+  html body main.buyer-page>section#top.buyer-intro{
+    grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);column-gap:clamp(24px,3vw,52px);
+  }
+  html body main.buyer-page #top>.buyer-desktop-example img{height:clamp(235px,25vw,400px)}
+}
+</style>
 </head>
 <body>
   <header class="site-header">
     <a class="brand wei-home-brand" href="./" aria-label="高雄房產顧問｜劉俊緯，回首頁"><span>高雄房產顧問</span><b>劉俊緯</b></a>
-    <nav><a href="./">首頁</a><a href="#steps">三個步驟</a><a href="#step-two">操作畫面</a><a href="#step-three">物件分類</a></nav>
+    <nav aria-label="網站與買方頁導覽"><a href="./">首頁</a><a class="buyer-desktop-nav" href="owner.html">屋主</a><a class="buyer-desktop-nav" href="buyer.html" aria-current="page">買方</a><a href="#steps">三個步驟</a><a href="#step-two">操作畫面</a><a href="#step-three">物件分類</a></nav>
     <button class="menu-button" type="button" aria-label="開啟網站目錄" aria-expanded="false" aria-controls="wei-mobile-menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="wei-menu-bars" d="M3 5h18M3 12h18M3 19h18"/><path class="wei-menu-cross" d="m5 5 14 14M19 5 5 19"/></svg></button>
   </header>
   <div class="menu-panel" id="wei-mobile-menu" hidden><a href="./">首頁</a><a href="#steps">三個步驟</a><a href="#step-two">操作畫面</a><a href="#step-three">物件分類</a></div>

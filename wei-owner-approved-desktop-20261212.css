@@ -144,3 +144,9 @@ html body.wei-owner-page main>#top>.owner-year-grid {display:none}
     animation-play-state:paused!important;
   }
 }
+
+/* Larger desktop contact controls; phone layout unchanged. */
+@media (min-width:761px){
+  .wei-contact-dock.wei-icon-dock>a{width:64px;min-width:64px;height:64px;min-height:64px}
+  .wei-contact-dock.wei-icon-dock>a svg{width:31px;height:31px}
+}

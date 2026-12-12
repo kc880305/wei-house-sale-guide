@@ -63,17 +63,6 @@
 <style id="buyer-desktop-wide">
 .buyer-desktop-nav{display:none}
 @media(min-width:761px){
-  html body:has(main.buyer-page)>.site-header{
-    padding-inline:clamp(24px,3.8vw,80px);gap:clamp(12px,2vw,30px);
-  }
-  html body:has(main.buyer-page)>.site-header>nav{gap:clamp(2px,.55vw,9px);white-space:nowrap}
-  html body:has(main.buyer-page)>.site-header>nav>a{
-    font-size:clamp(15px,1.15vw,19px);padding-inline:clamp(5px,.7vw,12px)
-  }
-  html body:has(main.buyer-page)>.site-header>nav>a.buyer-desktop-nav{
-    display:inline-flex;font-size:clamp(16px,1.25vw,21px);align-items:center;min-height:44px
-  }
-  html body:has(main.buyer-page)>.site-header>nav>a[aria-current="page"]{color:#f1dba9}
   html body main.buyer-page>section:is(#top.buyer-intro,#steps.buyer-journey){
     width:min(calc(100% - 2 * clamp(47px,5.4vw,110px)),1560px);
   }

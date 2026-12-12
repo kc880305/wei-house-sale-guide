@@ -9,7 +9,58 @@
   <script src="site.js?v=20261110e" defer></script>
 <link rel="stylesheet" href="wei-public-brand-20261212.css?v=9.1"><script src="wei-brand-20261209.js?v=2" defer></script>
 <script src="wei-section-reveal-v7.js" defer></script>
-<script src="wei-motion-control-v9.js" defer></script><style>.wei-v9-motion-control{display:none!important}</style><link rel="stylesheet" href="wei-public-review-20261212.css?v=15"><link rel="stylesheet" href="wei-public-desktop-readability-20261212.css"><link rel="stylesheet" href="wei-owner-approved-desktop-20261212.css?v=dock64"></head>
+<script src="wei-motion-control-v9.js" defer></script><style>.wei-v9-motion-control{display:none!important}</style><link rel="stylesheet" href="wei-public-review-20261212.css?v=15"><link rel="stylesheet" href="wei-public-desktop-readability-20261212.css"><link rel="stylesheet" href="wei-owner-approved-desktop-20261212.css?v=dock64">
+<style id="buyer-desktop-journey">
+.buyer-desktop-cta,.buyer-desktop-example{display:none}
+@media(min-width:761px){
+  html body main.buyer-page>section#top.buyer-intro{
+    display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+    grid-template-areas:"kicker example" "title example" "action example";
+    grid-template-rows:1fr auto 1fr;align-items:start;justify-items:start;
+    width:min(calc(100% - 170px),1160px);margin-inline:auto;padding:clamp(38px,5vw,72px) 0;
+    column-gap:clamp(25px,5vw,74px);row-gap:14px;text-align:left!important;
+  }
+  html body main.buyer-page #top>.section-kicker{grid-area:kicker;align-self:end;margin:0;text-align:left!important}
+  html body main.buyer-page #top>h1{grid-area:title;margin:0;text-align:left!important;font-size:clamp(32px,4.5vw,68px)!important;line-height:1.16!important}
+  html body main.buyer-page #top>h1 .wei-buyer-phrase{display:inline}
+  html body main.buyer-page #top>.buyer-desktop-cta{
+    grid-area:action;display:inline-flex;align-self:start;align-items:center;gap:12px;
+    min-height:52px;margin-top:7px;text-align:left;white-space:normal;
+  }
+  html body main.buyer-page #top>.buyer-desktop-example{
+    grid-area:example;align-self:center;justify-self:stretch;display:grid;justify-items:center;gap:11px;
+    margin:0;padding:clamp(15px,2.5vw,27px);border-radius:24px;border:1px solid #aebeca55;
+    background:radial-gradient(ellipse at top,#34566c,#1e394d 75%);box-shadow:0 16px 40px #091d354a;
+  }
+  html body main.buyer-page #top>.buyer-desktop-example img{
+    display:block;width:auto;max-width:100%;height:clamp(237px,26vw,370px);object-fit:contain;
+    border-radius:11px;box-shadow:0 15px 30px #06152270;
+  }
+  html body main.buyer-page #top>.buyer-desktop-example figcaption{color:#e0ebf1;text-align:center;font-size:14px;line-height:1.45}
+  html body main.buyer-page>section#steps.buyer-journey{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;
+    width:min(calc(100% - 170px),1160px);max-width:none;padding:12px 0 64px;margin:0 auto;gap:clamp(11px,1.6vw,22px)
+  }
+  html body main.buyer-page #steps>.section-heading{grid-column:1/-1;padding-inline:0;margin-bottom:10px}
+  html body main.buyer-page #steps>.section-heading h2>span{display:inline}
+  html body main.buyer-page #steps>.buyer-step:is(.step-one,.visual-step){
+    grid-template-columns:minmax(0,1fr);grid-template-areas:"stepnum" "stepcopy" "frame";
+    grid-template-rows:max-content max-content 1fr;row-gap:8px;width:auto;max-width:none;
+    min-width:0;margin:0;padding:clamp(13px,2.05vw,25px);align-self:stretch;
+  }
+  html body main.buyer-page #steps>.buyer-step .step-copy{justify-self:stretch!important}
+  html body main.buyer-page #steps>.buyer-step .step-copy h3{font-size:clamp(17px,1.85vw,26px)!important;min-height:2.56em}
+  html body main.buyer-page #steps>.buyer-step .step-copy p{white-space:normal!important;font-size:clamp(14px,1.27vw,18px)!important}
+  html body main.buyer-page #steps>.buyer-step .step-copy .primary-button{white-space:normal;min-height:48px;padding-inline:12px;font-size:clamp(14px,1.32vw,18px)}
+  html body main.buyer-page #steps>.buyer-step :is(.phone-shot,.selector-shot){
+    align-self:start;height:auto;margin:12px 0 0!important;max-width:none;padding:6px;border-radius:15px
+  }
+  html body main.buyer-page #steps>.buyer-step :is(.phone-shot,.selector-shot) img{
+    display:block;width:100%;height:clamp(145px,19vw,260px);object-fit:contain;border-radius:9px
+  }
+}
+</style>
+</head>
 <body>
   <header class="site-header">
     <a class="brand wei-home-brand" href="./" aria-label="高雄房產顧問｜劉俊緯，回首頁"><span>高雄房產顧問</span><b>劉俊緯</b></a>
@@ -22,6 +73,8 @@
     <section id="top" class="buyer-intro">
       <span class="section-kicker">買方專屬</span>
       <h1><span>依照您的預算</span><span>到 LINE <wbr><span class="wei-buyer-phrase">索取物件</span></span></h1>
+      <a class="primary-button buyer-desktop-cta" href="https://lin.ee/toOOFOn" target="_blank" rel="noreferrer">到 LINE 找房或約看 <span aria-hidden="true">→</span></a>
+      <figure class="buyer-desktop-example"><img src="line-official-chat.jpg" alt="官方 LINE 買房／賞屋諮詢選單"><figcaption>官方 LINE 操作畫面</figcaption></figure>
     </section>
 
     <section id="steps" class="pad buyer-journey">

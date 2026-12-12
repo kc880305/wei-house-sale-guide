@@ -89,11 +89,48 @@
   }
 }
 </style>
+<style id="wei-owner-desktop-contact-spacing">
+@media(min-width:761px){
+html body.wei-owner-page main #contact.review-contact-v3{
+  --owner-contact-gutter:clamp(28px,4.35vw,72px);
+  padding-inline:max(var(--owner-contact-gutter),calc((100% - 1360px)/2))!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,.98fr)!important;
+  gap:clamp(30px,4vw,62px)!important;align-items:center!important;
+}
+html body.wei-owner-page main #contact.review-contact-v3 .review-contact-body{
+  min-width:0;width:100%;max-width:600px;
+}
+html body.wei-owner-page main #contact.review-contact-v3 .review-contact-person{
+  min-width:0;width:100%!important;max-width:clamp(380px,39vw,520px)!important;
+  justify-self:center!important;
+}
+html body.wei-owner-page main #contact.review-contact-v3 .review-contact-portrait{
+  width:100%!important;height:clamp(350px,29vw,455px)!important;
+}
+html body.wei-owner-page main #contact.review-contact-v3 .review-contact-portrait>img{
+  width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;
+}
+html body.wei-owner-page main #contact.review-contact-v3 .review-person-role{
+  font-size:clamp(17px,1.46vw,24px)!important;
+}
+html body.wei-owner-page main #contact.review-contact-v3 .review-person-name{
+  font-size:clamp(31px,2.55vw,42px)!important;
+}
+html body.wei-owner-page main #contact.review-contact-v3 .review-person-tel{
+  font-size:clamp(18px,1.42vw,23px)!important;min-height:54px!important;
+  padding:10px clamp(18px,2vw,32px)!important;gap:10px!important;
+}
+html body.wei-owner-page>.site-footer{
+  justify-content:center!important;align-items:center!important;flex-direction:column!important;
+  text-align:center!important;gap:10px!important;
+}
+}
+</style>
 </head>
 <body class="wei-owner-page">
   <header class="site-header">
     <a class="brand wei-home-brand" href="./?from=brand" aria-label="高雄房產顧問｜劉俊緯，回首頁"><span>高雄房產顧問</span><b>劉俊緯</b></a>
-    <nav aria-label="屋主頁快速導覽"><a href="index.html">首頁</a><a href="#situations">屋主狀況</a><a href="#records">成交紀錄</a><a href="#packaging">專業包裝</a><a href="https://lin.ee/toOOFOn" target="_blank" rel="noopener noreferrer">加入官方 LINE</a><a href="#feedback">客戶回饋</a><a href="#contact">聯絡資訊</a></nav>
+    <nav aria-label="屋主頁快速導覽"><a href="index.html">首頁</a><a href="#situations">賣房常見問題</a><a href="#packaging">專業包裝</a><a href="#records">成交紀錄</a><a href="#feedback">客戶回饋</a><a href="#contact">聯絡資訊</a></nav>
     <button class="menu-button" type="button" aria-label="開啟網站目錄" aria-expanded="false" aria-controls="wei-mobile-menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="wei-menu-bars" d="M3 5h18M3 12h18M3 19h18"/><path class="wei-menu-cross" d="m5 5 14 14M19 5 5 19"/></svg></button>
   
   </header>

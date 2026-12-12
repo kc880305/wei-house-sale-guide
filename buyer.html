@@ -83,6 +83,30 @@
   html body main.buyer-page #top>.buyer-desktop-example img{height:clamp(235px,25vw,400px)}
 }
 </style>
+<style id="buyer-desktop-image-fit">
+@media(min-width:761px){
+  html body main.buyer-page #top>.buyer-desktop-example,
+  html body main.buyer-page #steps>.buyer-step :is(.phone-shot,.selector-shot){
+    background:none!important;border:0!important;box-shadow:none!important;outline:0!important;padding:0!important;
+  }
+  html body main.buyer-page #top>.buyer-desktop-example img,
+  html body main.buyer-page #steps>.buyer-step :is(.phone-shot,.selector-shot) img{
+    display:block;border:0!important;box-shadow:none!important;outline:0!important;
+    object-fit:contain!important;object-position:center top;
+  }
+  html body main.buyer-page #top>.buyer-desktop-example img{
+    width:auto;max-width:100%;height:clamp(275px,33vw,530px)
+  }
+  html body main.buyer-page #steps>.buyer-step :is(.phone-shot,.selector-shot){
+    position:relative;display:grid;justify-items:center;width:100%;overflow:visible;
+  }
+  html body main.buyer-page #steps>.buyer-step :is(.phone-shot,.selector-shot) img{
+    width:auto;max-width:100%;height:clamp(202px,26vw,390px)
+  }
+  html body main.buyer-page #steps>.buyer-step :is(.phone-shot,.selector-shot)::before,
+  html body main.buyer-page #steps>.buyer-step :is(.phone-shot,.selector-shot)::after{content:none!important}
+}
+</style>
 </head>
 <body>
   <header class="site-header">

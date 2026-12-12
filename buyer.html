@@ -107,12 +107,31 @@
   html body main.buyer-page #steps>.buyer-step :is(.phone-shot,.selector-shot)::after{content:none!important}
 }
 </style>
+<style id="desktop-common-nav">
+html body>.site-header>nav.site-wide-desktop{display:none!important}
+@media(min-width:901px){
+  html body>.site-header:has(>nav.site-wide-desktop){padding-inline:clamp(24px,3.8vw,80px)!important;justify-content:space-between;gap:12px}
+  html body>.site-header:has(>nav.site-wide-desktop)>nav:not(.site-wide-desktop){display:none!important}
+  html body>.site-header>nav.site-wide-desktop{display:flex!important;align-items:center;justify-content:flex-end;gap:clamp(8px,1.15vw,22px);margin-left:auto!important;white-space:nowrap}
+  html body>.site-header>nav.site-wide-desktop>a{display:inline-flex;align-items:center;justify-content:center;min-width:3em;min-height:44px;padding:5px 9px;font-size:clamp(16px,1.25vw,21px);font-weight:800;text-align:center}
+  html body>.site-header>nav.site-wide-desktop>a[aria-current=page]{color:#ffe5a9!important}
+  html body>.site-header>nav.site-wide-desktop>a[aria-current=page]::after{transform:scaleX(1);background:#efd19b}
+  .site-wide-desktop .site-wide-links{position:relative;margin:0}
+  .site-wide-desktop .site-wide-links summary{display:flex;align-items:center;gap:6px;min-height:44px;padding-inline:11px;cursor:pointer;font-size:clamp(14px,1.07vw,17px);font-weight:700;color:#fff9ee;list-style:none}
+  .site-wide-desktop .site-wide-links summary::-webkit-details-marker{display:none}
+  .site-wide-desktop .site-wide-links summary:focus-visible{outline:2px solid #efd19b;outline-offset:2px;border-radius:6px}
+  .site-wide-desktop .site-wide-links>div{position:absolute;right:0;top:calc(100% + 5px);min-width:180px;padding:6px;background:#142c40;border:1px solid #ffffff3e;border-radius:12px;box-shadow:0 12px 28px #071a2d55}
+  .site-wide-desktop .site-wide-links>div>a{display:flex;align-items:center;min-height:44px;padding:6px 12px;font-size:15px}
+  .site-wide-desktop .site-wide-links>div>a:hover{background:#ffffff13}
+}
+</style>
 </head>
 <body>
   <header class="site-header">
     <a class="brand wei-home-brand" href="./" aria-label="高雄房產顧問｜劉俊緯，回首頁"><span>高雄房產顧問</span><b>劉俊緯</b></a>
     <nav aria-label="網站與買方頁導覽"><a href="./">首頁</a><a class="buyer-desktop-nav" href="owner.html">屋主</a><a class="buyer-desktop-nav" href="buyer.html" aria-current="page">買方</a><a href="#steps">三個步驟</a><a href="#step-two">操作畫面</a><a href="#step-three">物件分類</a></nav>
     <button class="menu-button" type="button" aria-label="開啟網站目錄" aria-expanded="false" aria-controls="wei-mobile-menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="wei-menu-bars" d="M3 5h18M3 12h18M3 19h18"/><path class="wei-menu-cross" d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <nav class="site-wide-desktop" aria-label="網站主要導覽"><a href="./">首頁</a><a href="owner.html">屋主</a><a href="buyer.html" aria-current="page">買方</a><details class="site-wide-links"><summary>本頁導覽 <span aria-hidden="true">⌄</span></summary><div><a href="#steps">三個步驟</a><a href="#step-two">操作畫面</a><a href="#step-three">物件分類</a></div></details></nav>
   </header>
   <div class="menu-panel" id="wei-mobile-menu" hidden><a href="./">首頁</a><a href="#steps">三個步驟</a><a href="#step-two">操作畫面</a><a href="#step-three">物件分類</a></div>
 
@@ -159,5 +178,6 @@
   <footer class="site-footer"><p>高雄房產顧問｜劉俊緯</p><a href="#top">回到頂端 ↑</a></footer>
   <a class="line-float" href="https://lin.ee/toOOFOn" target="_blank" rel="noreferrer" aria-label="加入官方 LINE"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg><b>加入官方 LINE</b></a>
 <aside class="wei-contact-dock wei-icon-dock" aria-label="社群與聯絡"><a class="wei-fb" href="https://www.facebook.com/profile.php?id=61593687617416" target="_blank" rel="noopener noreferrer" aria-label="Facebook 粉專" title="Facebook 粉專"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path fill="white" d="M14.6 23v-9.9h3.33l.5-3.86H14.6V6.78c0-1.12.31-1.88 1.92-1.88h2.05V1.44a26 26 0 0 0-2.99-.15c-2.96 0-4.99 1.81-4.99 5.13v2.82H7.25v3.86h3.34V23z"/></svg></a><a class="wei-ig" href="https://www.instagram.com/wei.house_kh" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" stroke="white" stroke-width="2"/><circle cx="12" cy="12" r="4.1" stroke="white" stroke-width="2"/><circle cx="17.5" cy="6.7" r="1.12" fill="white"/></svg></a><a class="wei-ln" href="https://lin.ee/toOOFOn" target="_blank" rel="noopener noreferrer" aria-label="官方 LINE" title="官方 LINE"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path fill="white" d="M22 11.4C22 7.3 17.52 4 12 4S2 7.3 2 11.4c0 3.65 3.47 6.54 8.39 7.29.33.06.6.24.5.64l-.3 1.58c-.09.47.48.56.89.38 2.52-1.19 5.8-3.54 8.04-5.57C21.18 14.2 22 13.03 22 11.4z"/><path d="M6.65 9.9v3.5h1.25m1.5-3.5v3.5m1.75 0V9.9l2.7 3.5V9.9m3.28 0h-1.4v3.5h1.4m-1.3-1.74h1.12" stroke="#06c755" stroke-width="1.03" stroke-linecap="round" stroke-linejoin="round"/></svg></a></aside>
+<script>document.addEventListener('click',function(e){const d=document.querySelector('.site-wide-desktop .site-wide-links[open]');if(d&&(!d.contains(e.target)||e.target.closest('a')))d.open=false});document.addEventListener('keydown',function(e){const d=document.querySelector('.site-wide-desktop .site-wide-links[open]');if(d&&e.key==='Escape'){d.open=false;d.querySelector('summary').focus()}});</script>
 </body>
 </html>

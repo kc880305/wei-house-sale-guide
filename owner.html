@@ -29,31 +29,73 @@
     font-size:clamp(30px,3.2vw,52px);line-height:1.05;letter-spacing:0;
   }
 }
-</style><style id="owner-year-typography">@media(min-width:761px){html body.wei-owner-page main>#top .owner-year-card.owner-year-metric-card small{font-size:clamp(17px,1.52vw,24px);line-height:1.32;gap:2px 7px}html body.wei-owner-page main>#top .owner-year-card.owner-year-metric-card .owner-proof-copy{display:block;margin-block-start:5px;font-size:clamp(15px,1.15vw,18px);line-height:1.42}}</style><style id="desktop-common-nav">
-html body>.site-header>nav.site-wide-desktop{display:none!important}
+</style><style id="owner-year-typography">@media(min-width:761px){html body.wei-owner-page main>#top .owner-year-card.owner-year-metric-card small{font-size:clamp(17px,1.52vw,24px);line-height:1.32;gap:2px 7px}html body.wei-owner-page main>#top .owner-year-card.owner-year-metric-card .owner-proof-copy{display:block;margin-block-start:5px;font-size:clamp(15px,1.15vw,18px);line-height:1.42}}</style><style id="desktop-owner-direct-nav">
 @media(min-width:901px){
-  html body>.site-header:has(>nav.site-wide-desktop){padding-inline:clamp(24px,3.8vw,80px)!important;justify-content:space-between;gap:12px}
-  html body>.site-header:has(>nav.site-wide-desktop)>nav:not(.site-wide-desktop){display:none!important}
-  html body>.site-header>nav.site-wide-desktop{display:flex!important;align-items:center;justify-content:flex-end;gap:clamp(8px,1.15vw,22px);margin-left:auto!important;white-space:nowrap}
-  html body>.site-header>nav.site-wide-desktop>a{display:inline-flex;align-items:center;justify-content:center;min-width:3em;min-height:44px;padding:5px 9px;font-size:clamp(16px,1.25vw,21px);font-weight:800;text-align:center}
-  html body>.site-header>nav.site-wide-desktop>a[aria-current=page]{color:#ffe5a9!important}
-  html body>.site-header>nav.site-wide-desktop>a[aria-current=page]::after{transform:scaleX(1);background:#efd19b}
-  .site-wide-desktop .site-wide-links{position:relative;margin:0}
-  .site-wide-desktop .site-wide-links summary{display:flex;align-items:center;gap:6px;min-height:44px;padding-inline:11px;cursor:pointer;font-size:clamp(14px,1.07vw,17px);font-weight:700;color:#fff9ee;list-style:none}
-  .site-wide-desktop .site-wide-links summary::-webkit-details-marker{display:none}
-  .site-wide-desktop .site-wide-links summary:focus-visible{outline:2px solid #efd19b;outline-offset:2px;border-radius:6px}
-  .site-wide-desktop .site-wide-links>div{position:absolute;right:0;top:calc(100% + 5px);min-width:180px;padding:6px;background:#142c40;border:1px solid #ffffff3e;border-radius:12px;box-shadow:0 12px 28px #071a2d55}
-  .site-wide-desktop .site-wide-links>div>a{display:flex;align-items:center;min-height:44px;padding:6px 12px;font-size:15px}
-  .site-wide-desktop .site-wide-links>div>a:hover{background:#ffffff13}
+  html body.wei-owner-page>.site-header {
+    padding-inline:clamp(24px,3.8vw,80px)!important;
+    justify-content:space-between;gap:clamp(12px,1.65vw,30px);
+  }
+  html body.wei-owner-page>.site-header>nav[aria-label="屋主頁快速導覽"] {
+    display:flex!important;align-items:center;justify-content:flex-end;
+    gap:clamp(5px,1.25vw,21px);margin-inline-start:auto!important;
+    white-space:nowrap;
+  }
+  html body.wei-owner-page>.site-header>nav[aria-label="屋主頁快速導覽"]>a {
+    display:inline-flex;align-items:center;min-height:44px;padding-inline:clamp(3px,.52vw,10px);
+    font-size:clamp(15px,1.5vw,21px)!important;font-weight:750;
+  }
+}
+</style>
+<style id="wei-owner-desktop-proof-photos">
+/* Desktop owner proof and case photography. Mobile unchanged. */
+@media (min-width:761px) {
+  html body.wei-owner-page main>#top .owner-approved-showcase .proof {
+    box-sizing:border-box;
+    width:clamp(138px,12.9vw,170px);
+    padding:12px 10px;
+  }
+  html body.wei-owner-page main>#top .owner-approved-showcase .proof>span {
+    font-size:clamp(15px,1.26vw,17px)!important;
+    font-weight:700;
+    line-height:1.3;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  html body.wei-owner-page main>#top .owner-approved-showcase .owner-proof-p4 {
+    top:auto;
+    bottom:0;
+  }
+  html body.wei-owner-page main #packaging article.wei-case-story {
+    box-sizing:border-box;
+    width:min(100%,1180px)!important;
+    max-width:1180px!important;
+    margin-inline:auto!important;
+  }
+  html body.wei-owner-page main #packaging article.wei-case-story .wei-paired-photos {
+    box-sizing:border-box;
+    width:100%!important;
+    max-width:none!important;
+    margin-inline:auto!important;
+  }
+  html body.wei-owner-page main #records .record-row.wei-record-grid {
+    width:100%;
+    max-width:1180px;
+    box-sizing:border-box;
+  }
+}
+@media (min-width:761px) and (max-width:1040px) {
+  html body.wei-owner-page main #records .record-row.wei-record-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
 }
 </style>
 </head>
 <body class="wei-owner-page">
   <header class="site-header">
-    <a class="brand wei-home-brand" href="./" aria-label="高雄房產顧問｜劉俊緯，回首頁"><span>高雄房產顧問</span><b>劉俊緯</b></a>
+    <a class="brand wei-home-brand" href="./?from=brand" aria-label="高雄房產顧問｜劉俊緯，回首頁"><span>高雄房產顧問</span><b>劉俊緯</b></a>
     <nav aria-label="屋主頁快速導覽"><a href="index.html">首頁</a><a href="#situations">屋主狀況</a><a href="#records">成交紀錄</a><a href="#packaging">專業包裝</a><a href="https://lin.ee/toOOFOn" target="_blank" rel="noopener noreferrer">加入官方 LINE</a><a href="#feedback">客戶回饋</a><a href="#contact">聯絡資訊</a></nav>
     <button class="menu-button" type="button" aria-label="開啟網站目錄" aria-expanded="false" aria-controls="wei-mobile-menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="wei-menu-bars" d="M3 5h18M3 12h18M3 19h18"/><path class="wei-menu-cross" d="m5 5 14 14M19 5 5 19"/></svg></button>
-  <nav class="site-wide-desktop" aria-label="網站主要導覽"><a href="./">首頁</a><a href="owner.html" aria-current="page">屋主</a><a href="buyer.html">買方</a><details class="site-wide-links"><summary>本頁導覽 <span aria-hidden="true">⌄</span></summary><div><a href="#situations">屋主狀況</a><a href="#records">成交紀錄</a><a href="#packaging">專業包裝</a><a href="https://lin.ee/toOOFOn" target="_blank" rel="noopener noreferrer">加入官方 LINE</a><a href="#feedback">客戶回饋</a><a href="#contact">聯絡資訊</a></div></details></nav>
+  
   </header>
   <div class="menu-panel" id="wei-mobile-menu" hidden><a href="index.html">首頁</a><a href="#situations">屋主狀況</a><a href="#records">成交紀錄</a><a href="#packaging">專業包裝</a><a href="https://lin.ee/toOOFOn" target="_blank" rel="noopener noreferrer">加入官方 LINE</a><a href="#feedback">客戶回饋</a><a href="#contact">聯絡資訊</a></div>
 

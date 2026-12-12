@@ -116,6 +116,8 @@ html body>.site-header>nav.site-wide-desktop{display:none!important}
 </style>
 
 <style id="buyer-screenshot-zoom">
+.buyer-desktop-only-official{display:none}
+@media(min-width:761px){.buyer-desktop-only-official{display:inline}}
 .buyer-page .buyer-zoom-trigger{display:block;position:relative;width:fit-content;max-width:100%;margin:0 auto;color:#e4edf4;text-align:center;text-decoration:none;cursor:zoom-in}
 .buyer-page .buyer-zoom-trigger:focus-visible,#buyer-screenshot-dialog button:focus-visible{outline:2px solid #ffe1a5;outline-offset:4px}
 .buyer-page .buyer-zoom-hint{display:block;margin:7px 0 0;font-size:13px;line-height:1.4;color:#e4edf4;text-align:center}
@@ -193,7 +195,7 @@ html body>.site-header>nav.site-wide-desktop{display:none!important}
 
       <article class="buyer-step step-one">
         <div class="step-number">STEP 01</div>
-        <div class="step-copy"><h3>加入官方 LINE</h3><p>點擊下方按鈕，進入劉俊緯<wbr><span class="wei-phrase">官方帳號。</span></p><a class="primary-button" href="https://lin.ee/toOOFOn" target="_blank" rel="noreferrer"><span class="wei-buyer-cta-copy">到官方 LINE 依預算<wbr><span class="wei-buyer-phrase">找房或約看</span></span><span class="wei-buyer-cta-arrow" aria-hidden="true">→</span></a></div>
+        <div class="step-copy"><h3>加入官方 LINE</h3><p>點擊下方按鈕，進入劉俊緯<wbr><span class="wei-phrase">官方帳號。</span></p><a class="primary-button" href="https://lin.ee/toOOFOn" target="_blank" rel="noreferrer"><span class="wei-buyer-cta-copy">到<span class="buyer-desktop-only-official">官方</span> LINE 依預算<wbr><span class="wei-buyer-phrase">找房或約看</span></span><span class="wei-buyer-cta-arrow" aria-hidden="true">→</span></a></div>
       </article>
 
       <article id="step-two" class="buyer-step visual-step">
@@ -230,7 +232,7 @@ html body>.site-header>nav.site-wide-desktop{display:none!important}
  const image=dialog.querySelector('img');const close=dialog.querySelector('button');const marker=dialog.querySelector('.tap-marker');const guide=dialog.querySelector('#buyer-zoom-step-guide');let trigger;
  document.querySelectorAll('.buyer-zoom-trigger').forEach(link=>link.addEventListener('click',e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();trigger=link;const thumb=link.querySelector('img');image.src=thumb.currentSrc||thumb.src;image.alt=thumb.alt;const showMarker=link.hasAttribute('data-show-tap-marker');marker.hidden=!showMarker;guide.hidden=!showMarker;if(showMarker)dialog.setAttribute('aria-describedby',guide.id);else dialog.removeAttribute('aria-describedby');dialog.showModal();close.focus();
+  e.preventDefault();trigger=link;const thumb=link.querySelector('img');image.src=thumb.currentSrc||thumb.src;image.alt=thumb.alt;const showMarker=window.matchMedia('(min-width:761px)').matches&&link.hasAttribute('data-show-tap-marker');marker.hidden=!showMarker;guide.hidden=!showMarker;if(showMarker)dialog.setAttribute('aria-describedby',guide.id);else dialog.removeAttribute('aria-describedby');dialog.showModal();close.focus();
  }));
  close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
  dialog.addEventListener('close',()=>{if(trigger)trigger.focus({preventScroll:true})});
